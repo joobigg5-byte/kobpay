@@ -31,13 +31,13 @@ import { deliverQueuedWebhooks } from "@/app/lib/webhooks";
 // re-serialising reorders keys and drops whitespace, so the text read here
 // is what gets verified, and only then is it parsed.
 //
-// WHAT IS NOT SERVED YET
+// TOP-UPS, WHICH USED TO BE THE GAP HERE
 //
-// create_topup. It identifies the person from their signed-in session rather
-// than from a user_ref, so there is nothing for a server-to-server call to
-// pass. Serving it needs a key-scoped version that takes user_ref and a
-// return_url, which does not exist. It is left out rather than wired to
-// something that would fail at the first real call.
+// create_topup reads auth.uid(), so a server-to-server call had nothing to
+// pass and the method was left out. 092 split the body into
+// create_topup_for(user, ...) and added kobpay_app_create_topup, so it is
+// served now — under the method name kobpay_create_topup, which is NOT the
+// function of that name.
 
 export const dynamic = "force-dynamic";
 
@@ -85,6 +85,91 @@ const METHODS: Record<string, { fn: string; args: Handler }> = {
       p_ref: p.ref ?? null,
       p_idempotency_key: p.idempotency_key ?? null,
       p_meta: p.meta ?? null,
+    }),
+  },
+  kobpay_create_safe_payment: {
+    fn: "kobpay_create_safe_payment",
+    args: (p, k) => ({
+      p_api_key: k,
+      // Whose money is held.
+      p_user_ref: p.user_ref,
+      // Who gets it on release — an email, a phone, a handle, or a KobPay
+      // user id. Apps holding only our id are not stuck.
+      p_seller_ref: p.seller_ref ?? p.to_user_ref ?? p.recipient,
+      p_amount: p.amount,
+      // Shown to both parties and the thing they will refer to in a dispute,
+      // so it is required rather than defaulted to something useless.
+      p_description: p.description ?? p.reason,
+      p_days: p.days ?? null,
+      // The app's own handle for this: an auction lot, a group order, a deal.
+      p_app_ref: p.app_ref ?? p.ref ?? null,
+      p_idempotency_key: p.idempotency_key ?? null,
+    }),
+  },
+  // Named kobpay_create_topup to the apps, served by
+  // kobpay_app_create_topup, because the kobpay_create_topup FUNCTION is
+  // 069's session-scoped alias. Two SQL functions of one name, one reading
+  // auth.uid() and one taking a user_ref, is the kind of thing that looks
+  // fine until somebody calls the wrong one.
+  kobpay_create_topup: {
+    fn: "kobpay_app_create_topup",
+    args: (p, k) => ({
+      p_api_key: k,
+      p_user_ref: p.user_ref,
+      p_amount_fiat: p.amount_fiat ?? p.amount,
+      // Omitted means "work it out from who they are". An app guessing a
+      // currency is how somebody in Oslo gets charged in cedis.
+      p_currency: p.currency ?? null,
+      p_method: p.method ?? "momo",
+      p_idempotency_key: p.idempotency_key ?? null,
+    }),
+  },
+  // Releasing to the seller, on the buyer's instruction. The function
+  // refuses unless user_ref is the buyer and the hold is this app's, so the
+  // gateway does not need to know those rules — and must not, or there would
+  // be two places they live.
+  kobpay_confirm_safe_payment: {
+    fn: "kobpay_confirm_safe_payment",
+    args: (p, k) => ({
+      p_api_key: k,
+      p_user_ref: p.user_ref,
+      p_payment_id: p.safe_payment_id ?? p.payment_id ?? null,
+      p_app_ref: p.app_ref ?? p.ref ?? null,
+    }),
+  },
+  // Returning it to the buyer, on the seller's instruction.
+  kobpay_cancel_safe_payment: {
+    fn: "kobpay_cancel_safe_payment",
+    args: (p, k) => ({
+      p_api_key: k,
+      p_user_ref: p.user_ref,
+      p_payment_id: p.safe_payment_id ?? p.payment_id ?? null,
+      p_app_ref: p.app_ref ?? p.ref ?? null,
+      p_why: p.why ?? p.reason ?? null,
+    }),
+  },
+  // How an app finds out a hold auto-released. Escrow outcomes do not raise
+  // webhooks yet, so without this an app has no way to know.
+  kobpay_get_safe_payment: {
+    fn: "kobpay_get_safe_payment",
+    args: (p, k) => ({
+      p_api_key: k,
+      p_payment_id: p.safe_payment_id ?? p.payment_id ?? null,
+      p_app_ref: p.app_ref ?? p.ref ?? null,
+    }),
+  },
+  kobpay_refund: {
+    fn: "kobpay_refund",
+    args: (p, k) => ({
+      p_api_key: k,
+      // Either our charge id or the app's own order reference. Apps know
+      // their order number; most will never have stored ours.
+      p_charge_id: p.charge_id ?? null,
+      p_app_ref: p.app_ref ?? p.ref ?? null,
+      // Absent means all of what is left, which is what "refund this" means.
+      p_amount: p.amount ?? null,
+      p_reason: p.reason ?? null,
+      p_idempotency_key: p.idempotency_key ?? null,
     }),
   },
   kobpay_payout: {
@@ -150,8 +235,86 @@ const METHODS: Record<string, { fn: string; args: Handler }> = {
 // their own SQLSTATE, so the code travels with the error instead of being
 // guessed at the edge. Until they do, this keeps the contract the apps were
 // promised.
+type Mapped = {
+  code: string;
+  message: string;
+  /** Extra the app can act on, rather than only display. */
+  detail?: Record<string, unknown>;
+};
+
+// check_spend_limit raises a machine-readable code before anything else:
+//
+//   LIMIT_SINGLE:2000.00000000:default_enhanced
+//   LIMIT_DAILY:340.00000000:minimum
+//   LIMIT_MONTHLY:1200.00000000:medium
+//
+// The second field is the amount still allowed (the ceiling for SINGLE, the
+// remaining headroom for DAILY and MONTHLY), and the third is the tier.
+// Without this, all three reached the apps as "rejected" and a bidder who
+// hit their daily limit saw a dead button with no reason — while the server
+// knew both the reason and the number.
+const LIMIT = /^LIMIT_(SINGLE|DAILY|MONTHLY):([0-9.]+):([a-z0-9_]+)/i;
+
+function mapLimit(message: string): Mapped | null {
+  const m = LIMIT.exec(message);
+  if (!m) return null;
+  const kind = m[1].toLowerCase();
+  const allowed = Number(m[2]);
+  const tier = m[3];
+
+  // Written for the person who will read it on a phone, not for a log.
+  const say =
+    kind === "single"
+      ? `The most you can send in one payment is ${allowed} KPC.`
+      : allowed > 0
+        ? `You can send ${allowed} more KPC ${kind === "daily" ? "today" : "this month"}.`
+        : `You have reached your ${kind} limit.`;
+
+  return {
+    code: `limit_${kind}`,
+    message: `${say} Verifying your identity raises it.`,
+    detail: { limit: kind, allowed_kpc: allowed, tier },
+  };
+}
+
+// kobpay_refund raises REFUND_UNFUNDED:<needed>:<available> when neither the
+// creators nor the app's revenue account can cover the reversal. The app can
+// act on that — top the account up and retry — which it cannot do with
+// "insufficient_funds", so it gets its own code and the two numbers.
+const UNFUNDED = /^REFUND_UNFUNDED:([0-9.]+):([0-9.]+)/;
+
+function mapUnfunded(message: string): Mapped | null {
+  const m = UNFUNDED.exec(message);
+  if (!m) return null;
+  const needed = Number(m[1]);
+  const available = Number(m[2]);
+  return {
+    code: "refund_unfunded",
+    message:
+      `This refund needs ${needed} KPC from your revenue account, which ` +
+      `holds ${available}. Top it up and retry with the same ` +
+      `idempotency_key.`,
+    detail: { needed_kpc: needed, available_kpc: available },
+  };
+}
+
 function codeFor(message: string): string {
   const m = message.toLowerCase();
+  if (m.includes("already fully refunded")) return "already_refunded";
+  // Both refunds and escrow say "belonging to this app", so each is matched
+  // on the noun. Matching the shared phrase first made the second check dead
+  // code and reported every missing hold as a missing charge.
+  if (m.includes("no charge")) return "charge_not_found";
+  if (m.includes("no safe payment")) return "safe_payment_not_found";
+  if (m.includes("no such payment")) return "safe_payment_not_found";
+  if (m.includes("no kobpay account")) return "recipient_not_found";
+  if (m.includes("can confirm") || m.includes("can cancel")) return "not_the_right_party";
+  if (m.includes("this payment is already")) return "wrong_status";
+  if (m.includes("cannot tell which currency")) return "currency_unknown";
+  if (m.includes("cannot price a top-up")) return "currency_unpriceable";
+  if (m.includes("momo, card or bank")) return "bad_payment_method";
+  if (m.includes("that is you")) return "recipient_is_payer";
+  if (m.includes("say what you are paying for")) return "description_required";
   if (m.includes("available") || m.includes("insufficient")) return "insufficient_funds";
   if (m.includes("not authorized") || m.includes("has not authorized")) return "not_authorized";
   if (m.includes("invalid api key")) return "unauthorized";
@@ -278,10 +441,16 @@ export async function POST(request: Request) {
     // which is ours to fix and worth a 5xx so the app retries after a deploy
     // rather than treating it as its own bad request.
     const serverSide = error.code === "42883" || error.code === "42501";
+    // Both of these are checked before codeFor, which matches on loose words:
+    // the unfunded message contains "insufficient" and would otherwise be
+    // flattened into insufficient_funds, losing the two numbers.
+    const mapped = serverSide
+      ? null
+      : (mapLimit(error.message ?? "") ?? mapUnfunded(error.message ?? ""));
     status = serverSide ? 502 : 400;
     body = {
       ok: false,
-      error: {
+      error: mapped ?? {
         code: serverSide ? "server_error" : codeFor(error.message ?? ""),
         message: error.message ?? "Rejected.",
       },
