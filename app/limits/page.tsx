@@ -74,16 +74,20 @@ const kpc = (v: unknown) =>
 // in Oslo or São Paulo opening this form was asked for a Ghanaian ID before
 // they had touched anything.
 //
-// The stored VALUES are unchanged on purpose. id_type is validated somewhere
-// in the KYC path this file cannot see, and sending a code that path refuses
-// would break verification outright. So 'ghana_card' is relabelled rather
-// than renamed — a Ghanaian still reads the right thing, and nobody else is
-// shown it first. Renaming the code to 'national_id' is a separate change,
-// after reading where it is checked.
+// 'national_id' rather than 'ghana_card': a Norwegian's national ID card
+// stored under a Ghanaian code reads wrong to whoever reviews it. 095 widened
+// the kyc_submissions CHECK to allow this code, and left 'ghana_card'
+// allowed — submissions already recorded under it are true, those people did
+// present a Ghana Card.
+//
+// Residence permit is here because remittance senders are migrant workers,
+// and asking them for a national ID of the country they are sending from is
+// asking for a document many of them do not have.
 const ID_TYPES = [
   ["passport", "Passport"],
-  ["ghana_card", "National ID card"],
+  ["national_id", "National ID card"],
   ["drivers_licence", "Driver's licence"],
+  ["residence_permit", "Residence permit"],
   ["voter_id", "Voter ID"],
   ["other", "Something else"],
 ] as const;
