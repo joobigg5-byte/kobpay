@@ -106,6 +106,20 @@ const METHODS: Record<string, { fn: string; args: Handler }> = {
       p_idempotency_key: p.idempotency_key ?? null,
     }),
   },
+  // Whether somebody may buy something age restricted. Answers yes or no
+  // against a minimum and returns no date and no age, because an auction
+  // does not need a bidder's birthday to know they may bid.
+  //
+  // There is deliberately no method to SET a date of birth. An app vouching
+  // for its own users' ages is the gate checking itself.
+  kobpay_user_age_check: {
+    fn: "kobpay_user_age_check",
+    args: (p, k) => ({
+      p_api_key: k,
+      p_user_ref: p.user_ref,
+      p_min_age: p.min_age ?? 18,
+    }),
+  },
   // Named kobpay_create_topup to the apps, served by
   // kobpay_app_create_topup, because the kobpay_create_topup FUNCTION is
   // 069's session-scoped alias. Two SQL functions of one name, one reading

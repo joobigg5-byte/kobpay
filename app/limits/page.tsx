@@ -69,9 +69,20 @@ const n = (v: unknown) => (typeof v === "number" ? v : Number(v ?? 0));
 const kpc = (v: unknown) =>
   `${n(v).toLocaleString(undefined, { maximumFractionDigits: 2 })} KPC`;
 
+// Passport first, and the default, because it is the one document that
+// exists in every country. The Ghana Card was the default here, so somebody
+// in Oslo or São Paulo opening this form was asked for a Ghanaian ID before
+// they had touched anything.
+//
+// The stored VALUES are unchanged on purpose. id_type is validated somewhere
+// in the KYC path this file cannot see, and sending a code that path refuses
+// would break verification outright. So 'ghana_card' is relabelled rather
+// than renamed — a Ghanaian still reads the right thing, and nobody else is
+// shown it first. Renaming the code to 'national_id' is a separate change,
+// after reading where it is checked.
 const ID_TYPES = [
-  ["ghana_card", "Ghana Card"],
   ["passport", "Passport"],
+  ["ghana_card", "National ID card"],
   ["drivers_licence", "Driver's licence"],
   ["voter_id", "Voter ID"],
   ["other", "Something else"],
@@ -85,10 +96,15 @@ export default function LimitsPage() {
   const [busy, setBusy] = useState(false);
 
   const [fullName, setFullName] = useState("");
-  const [idType, setIdType] = useState<string>("ghana_card");
+  const [idType, setIdType] = useState<string>("passport");
   const [idRef, setIdRef] = useState("");
   const [address, setAddress] = useState("");
   const [source, setSource] = useState("");
+  // Optional here, and sent through its own function. The column has existed
+  // with nothing ever writing to it, so every age check has been reading
+  // null. Optional rather than required because somebody who has already
+  // saved one should not have to retype it to raise a limit.
+  const [dob, setDob] = useState("");
 
   const load = useCallback(async () => {
     const { data } = await supabase.rpc("my_limits");
@@ -106,6 +122,29 @@ export default function LimitsPage() {
   const submit = async () => {
     if (!limits?.next_tier) return;
     setBusy(true);
+
+    // Before the KYC submission, so a reviewer sees the date alongside the
+    // ID rather than after it. A date already on file is not an error here:
+    // the same date replays, and a different one is refused by design — the
+    // person is told, and the KYC submission still goes through.
+    if (dob) {
+      const { error: dobError } = await supabase.rpc("set_date_of_birth", {
+        p_dob: dob,
+      });
+      if (dobError) {
+        const m = dobError.message.replace(/^.*?:\s*/, "");
+        if (/already saved/i.test(m)) {
+          toast("Your date of birth is already on file — leaving it as it is.");
+        } else {
+          // A future date, or a typo caught by the sanity check. Worth
+          // stopping for: the rest of the form is still on screen.
+          toast.error(m);
+          setBusy(false);
+          return;
+        }
+      }
+    }
+
     const { error } = await supabase.rpc("submit_kyc", {
       p_tier: limits.next_tier.id,
       p_full_name: fullName,
@@ -271,6 +310,24 @@ export default function LimitsPage() {
                         <Field label="ID number" value={idRef} onChange={setIdRef} />
                       </>
                     )}
+
+                    <div>
+                      <label className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-2">
+                        Date of birth
+                      </label>
+                      <input
+                        type="date"
+                        value={dob}
+                        max={new Date().toISOString().slice(0, 10)}
+                        onChange={(e) => setDob(e.target.value)}
+                        className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-3 text-sm font-mono text-white focus:border-[#C9A84C] outline-none"
+                      />
+                      <p className="text-[11px] text-[#72727A] leading-relaxed mt-1.5">
+                        Saved once, so it is worth checking the year. Some
+                        purchases are age restricted and this is what they
+                        check.
+                      </p>
+                    </div>
 
                     {next.needs_address && (
                       <Field label="Your address" value={address} onChange={setAddress} />
