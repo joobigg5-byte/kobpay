@@ -149,6 +149,11 @@ const METHODS: Record<string, { fn: string; args: Handler }> = {
       p_user_ref: p.user_ref,
       p_payment_id: p.safe_payment_id ?? p.payment_id ?? null,
       p_app_ref: p.app_ref ?? p.ref ?? null,
+      // The app's cut, as an amount it has worked out itself — KobPay does
+      // not know anyone's commission rate and should not be guessing at one.
+      // Taken in the same transaction as the release, so there is no window
+      // where the seller has been paid and the commission has not.
+      p_commission_kpc: p.commission_kpc ?? p.commission ?? 0,
     }),
   },
   // Returning it to the buyer, on the seller's instruction.
