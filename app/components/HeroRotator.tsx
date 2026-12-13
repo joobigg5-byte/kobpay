@@ -31,20 +31,24 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 /**
  * How long one scene holds.
  *
- * This is the only number to change to make the hero turn over faster or
- * slower. One hour across five scenes is a five-hour cycle, and because
- * five does not divide into twenty-four the scene at nine in the morning
- * is a different one tomorrow — it drifts instead of repeating. Any
- * window that divides 24 evenly (two, three, four, six) pins each scene
- * to the same clock times every day, which is the one thing to avoid.
+ * Three minutes. This is the only number to change to make the hero turn
+ * over faster or slower.
+ *
+ * It used to be an hour, on the reasoning that five scenes over a window
+ * that does not divide into twenty-four means a scene lands at a different
+ * time each day. That reasoning is dead at this speed and good riddance:
+ * nobody is tracking which scene shows at nine in the morning when it has
+ * already changed four hundred times since midnight. What matters now is
+ * that somebody who opens the dashboard twice in one sitting sees two
+ * different things.
  */
-const WINDOW = 60 * 60 * 1000;
+const WINDOW = 3 * 60 * 1000;
 
 /** A number that counts up, then holds, then starts again. */
 function useLoopingCount(to: number, seconds: number, run: boolean) {
@@ -347,8 +351,21 @@ type Layer = {
 
 type Illustration = {
   /** Lives in /public/hero. 16:9, flat colour panel on the left, no text.
-   *  Left out for a scene built from the flat colour and cut-outs alone. */
+   *  Left out for a scene built from the flat colour and cut-outs alone,
+   *  or for a scene that holds several paintings in `pool`. */
   base?: string;
+  /**
+   * Several paintings of the same idea, swapped every few seconds while the
+   * scene is up. The headline holds for an hour because it is an argument;
+   * the picture under it does not have to, and three views of someone being
+   * paid says the thing the headline only claims.
+   *
+   * A cut-out listed here belongs to THAT painting — the steam is over the
+   * produce in one particular market, the coin is on the arc that only one
+   * picture has. Cut-outs on the illustration itself are the ones that work
+   * over any of them, which in practice means whatever is in the sky.
+   */
+  pool?: { src: string; layers?: Layer[] }[];
   alt: string;
   layers?: Layer[];
 };
@@ -409,7 +426,7 @@ function PayPhone({ pay, still }: { pay: Pay; still: boolean }) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   // Nothing is left running after this leaves the screen, and the scene
-  // changes under it on the hour.
+  // changes under it every three minutes.
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   // It demonstrates itself until somebody takes over.
@@ -704,24 +721,31 @@ const MOVING: Record<Motion, { animate: Record<string, number[]>; seconds: numbe
 /** Just the picture. The moving pieces are drawn separately, on top of the
  *  panel, because a cut-out painted under it comes out the colour of the
  *  panel — a red scooter behind a red veil is a rumour of a scooter. */
-function BaseArt({ art, onFail }: { art: Illustration; onFail: () => void }) {
-  if (!art.base) return null;
+function BaseArt({ src, alt, onFail }: { src?: string; alt: string; onFail: () => void }) {
+  if (!src) return null;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={art.base}
-      alt={art.alt}
-      className="absolute inset-0 w-full h-full object-cover"
-      decoding="async"
-      onError={onFail}
-    />
+    <AnimatePresence mode="sync">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <motion.img
+        key={src}
+        src={src}
+        alt={alt}
+        className="absolute inset-0 w-full h-full object-cover"
+        decoding="async"
+        onError={onFail}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 1.3, ease: "easeInOut" }}
+      />
+    </AnimatePresence>
   );
 }
 
-function MovingParts({ art, still }: { art: Illustration; still: boolean }) {
+function MovingParts({ layers, still }: { layers: Layer[]; still: boolean }) {
   return (
     <>
-      {(art.layers ?? []).map((l, i) => {
+      {layers.map((l, i) => {
         const transform = l.flip ? "scaleX(-1)" : undefined;
 
         if (l.motion === "drift") {
@@ -821,14 +845,21 @@ const SCENES: Scene[] = [
     accent: "#F0D98A",
     Art: TillArt,
     illustration: {
-      base: "/hero/take-payments.webp",
-      alt: "A cloth seller at a market stall being paid by phone.",
+      alt: "Somebody being paid by phone, across three countries.",
+      // All three are green-panelled and all three are the same event in a
+      // different trade: a cloth stall, a barber's chair, a pharmacy counter.
+      pool: [
+        {
+          src: "/hero/take-payments.webp",
+          // The steam belongs to this market and nowhere else.
+          layers: [{ src: "/hero/till-steam.webp", w: 2.4, top: 42, left: 46, motion: "float", seconds: 5.5, opacity: 0.85 }],
+        },
+        { src: "/hero/universal-pay-1.webp" },
+        { src: "/hero/universal-pay-2.webp" },
+      ],
+      // A bird in the sky works over any of them.
       layers: [
         { src: "/hero/till-bird.webp", w: 5, top: 7, motion: "drift", from: 44, to: 106, seconds: 13, gap: 7 },
-        { src: "/hero/till-steam.webp", w: 2.4, top: 42, left: 46, motion: "float", seconds: 5.5, opacity: 0.85 },
-        // till-bicycle.webp is cut and waiting, but the only road it could
-        // ride is the one the headline is written over. Left out rather
-        // than wheeled through the middle of the two women.
       ],
     },
   },
@@ -848,11 +879,22 @@ const SCENES: Scene[] = [
     accent: "#E8C97A",
     Art: AbroadArt,
     illustration: {
-      base: "/hero/send-abroad.webp",
-      alt: "A winter street on one side, a sunlit courtyard on the other, joined by the money crossing between them.",
+      alt: "Money arriving somewhere far from where it was sent.",
+      pool: [
+        {
+          src: "/hero/send-abroad.webp",
+          // The coin rides the gold arc, and only this painting has one.
+          layers: [{ src: "/hero/abroad-coin.webp", w: 3.4, top: 13, left: 66, motion: "float", seconds: 4.4 }],
+        },
+        { src: "/hero/send-globally-1.webp" },
+        { src: "/hero/send-globally-2.webp" },
+        { src: "/hero/send-globally-3.webp" },
+        // The verandah that was cut from the cards for doubling up with the
+        // Caribbean one. Here it is five seconds from it, not beside it.
+        { src: "/hero/send-globally-4.webp" },
+      ],
       layers: [
-        { src: "/hero/abroad-cloud.webp", w: 13, top: 5, motion: "drift", from: 44, to: 106, seconds: 40, gap: 6, opacity: 0.9 },
-        { src: "/hero/abroad-coin.webp", w: 3.4, top: 13, left: 66, motion: "float", seconds: 4.4 },
+        { src: "/hero/abroad-cloud.webp", w: 13, top: 5, motion: "drift", from: 44, to: 106, seconds: 38, gap: 6, opacity: 0.9 },
       ],
     },
   },
@@ -961,14 +1003,17 @@ export default function HeroRotator() {
   const [slot, setSlot] = useState(0);
 
   useEffect(() => {
-    const set = () => setSlot(sceneIndexFor(Date.now()));
-    set();
-    // So a phone left open across a boundary moves on without a reload.
-    // Checked twice a minute rather than once: a minute's lag was nothing
-    // against a three-hour window and is still nothing against an hour,
-    // but it costs nothing to not be visibly late either.
-    const id = setInterval(set, 30_000);
-    return () => clearInterval(id);
+    // Sleep until the boundary instead of asking every few seconds whether
+    // it has arrived. At an hour a thirty-second check cost nothing; at
+    // three minutes it would be a sixth of the window late and would run
+    // four hundred and eighty times to catch twenty changes.
+    let id: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      setSlot(sceneIndexFor(Date.now()));
+      id = setTimeout(tick, WINDOW - (Date.now() % WINDOW) + 50);
+    };
+    tick();
+    return () => clearTimeout(id);
   }, []);
 
   const scene = ROTATION[slot] ?? ROTATION[0] ?? SCENES[0];
@@ -1028,6 +1073,27 @@ export function HeroScene({ scene }: { scene: Scene }) {
 
   const art = failed ? undefined : scene.illustration;
   const c = scene.color;
+
+  // Which painting of this scene is up. A random start on each load, so two
+  // people opening the dashboard in the same hour are not looking at the
+  // same picture, then a change every eleven seconds — slower than the
+  // cards, because this one is a whole wall rather than a thumbnail.
+  const pool = art?.pool;
+  const [shot, setShot] = useState(0);
+  useEffect(() => {
+    if (!pool || pool.length < 2) return;
+    setShot(Math.floor(Math.random() * pool.length));
+  }, [pool]);
+  useEffect(() => {
+    if (!pool || pool.length < 2 || still) return;
+    const id = setInterval(() => setShot((n) => (n + 1) % pool.length), 11000);
+    return () => clearInterval(id);
+  }, [pool, still]);
+
+  const frame = pool ? pool[shot % pool.length] : undefined;
+  const baseSrc = frame?.src ?? art?.base;
+  // Shared cut-outs plus whatever this particular painting brings.
+  const layers = [...(art?.layers ?? []), ...(frame?.layers ?? [])];
   // Which way this one drifts. Taken from the id so it is stable across
   // renders and different for neighbouring scenes, rather than random.
   const drift = (scene.id.charCodeAt(0) % 2 ? 1 : -1) * (1.1 + (scene.id.length % 3) * 0.2);
@@ -1060,7 +1126,7 @@ export function HeroScene({ scene }: { scene: Scene }) {
             // Only a painted scene gets pulled left on a phone, and only
             // because a quarter of it is a panel the headline has moved
             // out from under. A scene with no painting has nothing to crop.
-            art?.base
+            baseSrc
               ? "absolute top-0 h-full -left-1/3 w-[133.333%] md:left-0 md:w-full"
               : "absolute inset-0"
           }
@@ -1088,7 +1154,7 @@ export function HeroScene({ scene }: { scene: Scene }) {
           transition={still ? undefined : { duration: 34, repeat: Infinity, ease: "easeInOut" }}
         >
           {art ? (
-            <BaseArt art={art} onFail={() => setFailed(true)} />
+            <BaseArt src={baseSrc} alt={art.alt} onFail={() => setFailed(true)} />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-[70%] h-[80%]">
@@ -1100,7 +1166,7 @@ export function HeroScene({ scene }: { scene: Scene }) {
           {/* Something for the tram and the walker to stand on, so they are
               not floating in a field of colour. Only on a scene that has
               no painted ground of its own. */}
-          {!art?.base && (
+          {!baseSrc && (
             <div
               className="absolute inset-x-0 bottom-0 h-[24%] pointer-events-none"
               style={{ background: "rgba(0,0,0,0.13)" }}
@@ -1113,7 +1179,7 @@ export function HeroScene({ scene }: { scene: Scene }) {
               panel itself — same colour, same surface. Not drawn on a
               phone, where the writing is underneath and the panel has been
               cropped away. */}
-          {art?.base && (
+          {baseSrc && (
             <div
               className="hidden md:block absolute inset-0 pointer-events-none"
               style={{
@@ -1125,7 +1191,7 @@ export function HeroScene({ scene }: { scene: Scene }) {
           {/* Over the panel, not under it. Each one's travel is clamped to
               the open half of the picture, so none of them ever slides
               across the headline. */}
-          {art && <MovingParts art={art} still={still} />}
+          {art && <MovingParts layers={layers} still={still} />}
 
         </motion.div>
 

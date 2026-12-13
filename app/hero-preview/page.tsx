@@ -2,7 +2,7 @@
 
 // Every hero scene on one screen, in the order they rotate. Not linked from
 // anywhere — it exists so the five can be judged against each other instead
-// of an hour apart.
+// of three minutes apart.
 
 import { SCENES, HeroScene, sceneIndexFor } from "../components/HeroRotator";
 

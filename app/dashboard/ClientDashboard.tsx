@@ -615,7 +615,7 @@ export default function KPCSovereignDashboard() {
             </div>
 
             {/* One of five scenes, chosen by the clock: everyone sees the
-                same one for an hour and it moves on by itself. Sits
+                same one for three minutes and it moves on by itself. Sits
                 under the price and above the stats because it is the offer,
                 and the numbers are the proof. */}
             <HeroRotator />
