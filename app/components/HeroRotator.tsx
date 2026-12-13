@@ -4,8 +4,8 @@
 //
 // WHY THERE IS NO CRON, NO TABLE AND NO STATE
 //
-// The scene is derived from the clock: floor(now / 3 hours) % scenes. Every
-// phone on earth lands on the same scene in the same three-hour window, it
+// The scene is derived from the clock: floor(now / WINDOW) % scenes. Every
+// phone on earth lands on the same scene in the same window, it
 // moves on by itself, and there is nothing to schedule, store, back up or
 // debug at 3am. A rotation held in a database would be a column somebody has
 // to remember to advance.
@@ -34,7 +34,17 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const THREE_HOURS = 3 * 60 * 60 * 1000;
+/**
+ * How long one scene holds.
+ *
+ * This is the only number to change to make the hero turn over faster or
+ * slower. One hour across five scenes is a five-hour cycle, and because
+ * five does not divide into twenty-four the scene at nine in the morning
+ * is a different one tomorrow — it drifts instead of repeating. Any
+ * window that divides 24 evenly (two, three, four, six) pins each scene
+ * to the same clock times every day, which is the one thing to avoid.
+ */
+const WINDOW = 60 * 60 * 1000;
 
 /** A number that counts up, then holds, then starts again. */
 function useLoopingCount(to: number, seconds: number, run: boolean) {
@@ -399,7 +409,7 @@ function PayPhone({ pay, still }: { pay: Pay; still: boolean }) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   // Nothing is left running after this leaves the screen, and the scene
-  // changes under it every three hours.
+  // changes under it on the hour.
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   // It demonstrates itself until somebody takes over.
@@ -935,9 +945,9 @@ const SCENES: Scene[] = [
 /** The scenes that have artwork. Only these are shown. */
 const ROTATION = SCENES.filter((s) => s.illustration);
 
-/** Which scene this three-hour window belongs to. Same answer everywhere. */
+/** Which scene this window belongs to. Same answer everywhere. */
 export function sceneIndexFor(now: number, count = ROTATION.length) {
-  return Math.floor(now / THREE_HOURS) % count;
+  return Math.floor(now / WINDOW) % count;
 }
 
 export { SCENES, ROTATION };
@@ -951,7 +961,10 @@ export default function HeroRotator() {
     const set = () => setSlot(sceneIndexFor(Date.now()));
     set();
     // So a phone left open across a boundary moves on without a reload.
-    const id = setInterval(set, 60_000);
+    // Checked twice a minute rather than once: a minute's lag was nothing
+    // against a three-hour window and is still nothing against an hour,
+    // but it costs nothing to not be visibly late either.
+    const id = setInterval(set, 30_000);
     return () => clearInterval(id);
   }, []);
 

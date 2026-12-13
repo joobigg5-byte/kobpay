@@ -21,6 +21,7 @@ import {
 } from 'recharts';
 import toast, { Toaster } from 'react-hot-toast';
 import BuyKpcModal from '../components/BuyKpcModal';
+import HeroRotator from '../components/HeroRotator';
 import { supabase } from '../lib/supabaseClient';
 import { browserRegion } from '../lib/region';
 import { NAV_AGENT, NAV_GROUPS, NAV_HOME, NAV_STAFF, navLabel } from '../lib/nav';
@@ -612,6 +613,12 @@ export default function KPCSovereignDashboard() {
                 <Link href="/explorer" className="w-1/2 px-2 sm:px-6 py-3.5 sm:py-4 bg-[#16161C] text-[#F5F2EC] border border-[#26262E] font-mono font-bold tracking-[0.06em] sm:tracking-[0.2em] text-[10px] sm:text-[11px] uppercase whitespace-nowrap hover:border-[#C9A84C]/50 rounded-lg flex items-center justify-center transition-all">Explore Network</Link>
               </div>
             </div>
+
+            {/* One of five scenes, chosen by the clock: everyone sees the
+                same one for an hour and it moves on by itself. Sits
+                under the price and above the stats because it is the offer,
+                and the numbers are the proof. */}
+            <HeroRotator />
 
             <div className="grid grid-cols-2 md:grid-cols-4 2xl:grid-cols-8 gap-3 lg:gap-4">
               <StatCard label="Live Price" value={networkStats.price} prefix="$" suffix=" USD" decimals={2} noRoll onClick={() => setActiveDrawer("live_price")} />
