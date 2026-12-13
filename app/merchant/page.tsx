@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, Plus, Copy, Check, Power, Link2,
-  TrendingUp, RotateCcw, X,
+  TrendingUp, RotateCcw, X, ScanLine,
 } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import AppMenu from "../components/AppMenu";
@@ -115,9 +115,34 @@ export default function MerchantPage() {
         <h1 className="font-display text-4xl font-light tracking-tight mb-1">
           {merchant?.business_name ?? "Take payments"}
         </h1>
-        <p className="text-[13px] text-[#A0A0A8] mb-8">
+        <p className="text-[13px] text-[#A0A0A8] mb-5">
           {merchant ? `kobpay.app/m/${merchant.slug}` : "A link is all you need — no terminal, no contract"}
         </p>
+
+        {/* The counter screen lives on its own route because it gets turned
+            around and held up to a customer. Linked from here because this
+            is where a merchant already is when they want to take money. */}
+        {merchant && (
+          <Link
+            href="/till"
+            className="flex items-center gap-3 bg-[#16161C] border border-[#26262E] hover:border-[#C9A84C]/50 rounded-2xl p-4 mb-8 transition-colors group"
+          >
+            <span className="w-10 h-10 rounded-xl bg-[#C9A84C]/10 border border-[#C9A84C]/30 flex items-center justify-center shrink-0">
+              <ScanLine size={18} className="text-[#C9A84C]" />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block text-[14px] text-white mb-0.5">
+                Charge a customer
+              </span>
+              <span className="block text-[11px] text-[#72727A] leading-snug">
+                Type an amount, show the code, get paid. No terminal to buy.
+              </span>
+            </span>
+            <span className="text-[#4A4A54] group-hover:text-[#C9A84C] transition-colors shrink-0">
+              →
+            </span>
+          </Link>
+        )}
 
         {checking ? (
           <p className="text-[13px] text-[#72727A] py-10 text-center">

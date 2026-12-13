@@ -1,7 +1,7 @@
 import {
   Wallet, Send, PiggyBank, LineChart, Users, ShieldCheck, Gauge, Receipt,
   ShoppingCart, Store, TrendingUp, Activity, Scale, LayoutDashboard, HandCoins,
-  CreditCard, Globe, Bitcoin,
+  CreditCard, Globe, Bitcoin, ScanLine,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { translations, LanguageCode } from "../translations";
@@ -73,6 +73,17 @@ export const NAV_GROUPS: NavGroupDef[] = [
       { tKey: "pay", label: "Pay with KPC", href: "/pay", icon: ShoppingCart },
       { tKey: "safe", label: "Safe Send", href: "/safe", icon: ShieldCheck },
       { tKey: "merchant", label: "Take Payments", href: "/merchant", icon: Store },
+      // The counter screen: type an amount, show the code, customer pays.
+      //
+      // Not called "Till" even though it is one, because NAV_AGENT already
+      // uses that word for a cash agent's float at /agent. Somebody who is
+      // both an agent and a merchant would otherwise see two entries with
+      // the same name going to different places.
+      //
+      // Not called "Tap to Pay" either. Tapping a card needs an acquirer and
+      // PCI MPoC certification and is not live — see acceptance_methods. A
+      // menu entry promising it would be a door that opens onto a QR code.
+      { label: "Charge a Customer", href: "/till", icon: ScanLine },
     ],
   },
   {
