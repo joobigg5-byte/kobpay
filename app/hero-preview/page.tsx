@@ -8,14 +8,14 @@ import { SCENES, HeroScene, sceneIndexFor } from "../components/HeroRotator";
 
 export default function HeroPreview() {
   return (
-    <div className="min-h-screen bg-[#07070A] px-4 py-8">
+    <div className="min-h-screen bg-[var(--page)] px-4 py-8">
       <div className="max-w-5xl mx-auto">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#72727A] mb-6">
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[color:var(--muted)] mb-6">
           Hero scenes · slot right now is {sceneIndexFor(Date.now())}
         </p>
         {SCENES.map((s) => (
           <div key={s.id}>
-            <p className="font-mono text-[10px] text-[#C9A84C] mb-2">
+            <p className="font-mono text-[10px] text-[color:var(--gold-ink)] mb-2">
               {s.id}
               {s.illustration ? "" : " — no artwork yet, out of rotation"}
             </p>

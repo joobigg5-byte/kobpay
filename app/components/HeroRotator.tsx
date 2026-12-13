@@ -90,13 +90,13 @@ function TillArt({ still }: { still: boolean }) {
   return (
     <div className="relative w-full h-full flex items-center justify-center gap-5">
       {/* The phone */}
-      <div className="relative w-[104px] h-[184px] rounded-[18px] border border-[#C9A84C]/35 bg-[#07070A] shadow-[0_0_40px_rgba(201,168,76,0.12)] overflow-hidden shrink-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-9 h-[3px] rounded-full bg-[#26262E] mt-2" />
+      <div className="relative w-[104px] h-[184px] rounded-[18px] border border-[var(--gold)]/35 bg-[var(--page)] shadow-[var(--lift-2)] overflow-hidden shrink-0">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-9 h-[3px] rounded-full bg-[var(--raise)] mt-2" />
         <div className="pt-7 px-3 text-center">
-          <div className="text-[7px] font-mono uppercase tracking-[0.2em] text-[#72727A] mb-1">
+          <div className="text-[7px] font-mono uppercase tracking-[0.2em] text-[color:var(--muted)] mb-1">
             Amount
           </div>
-          <div className="font-display text-2xl font-light text-[#C9A84C] tabular-nums leading-none">
+          <div className="font-display text-2xl font-light text-[color:var(--gold-ink)] tabular-nums leading-none">
             {amount.toFixed(2)}
           </div>
         </div>
@@ -104,7 +104,7 @@ function TillArt({ still }: { still: boolean }) {
           {Array.from({ length: 9 }, (_, i) => (
             <motion.div
               key={i}
-              className="h-[17px] rounded-[3px] bg-[#16161C] border border-[#26262E]"
+              className="h-[17px] rounded-[3px] bg-[var(--card)] border border-[var(--hairline)]"
               animate={still ? undefined : { backgroundColor: ["#16161C", "#2A2A33", "#16161C"] }}
               transition={
                 still
@@ -117,7 +117,7 @@ function TillArt({ still }: { still: boolean }) {
       </div>
 
       {/* The code assembling itself */}
-      <div className="relative w-[96px] h-[96px] rounded-xl bg-white p-2 shrink-0">
+      <div className="relative w-[96px] h-[96px] rounded-xl bg-[var(--card)] p-2 shrink-0">
         <div className="grid grid-cols-6 gap-[2px] w-full h-full">
           {cells.map(({ i, on }) => (
             <motion.div
@@ -144,7 +144,7 @@ function AbroadArt({ still }: { still: boolean }) {
     <div className="relative w-full h-full flex items-center justify-center">
       <svg viewBox="0 0 260 150" className="w-full max-w-[280px] h-auto">
         {/* horizon */}
-        <circle cx="130" cy="210" r="120" fill="none" stroke="#26262E" strokeWidth="1.2" />
+        <circle cx="130" cy="210" r="120" fill="none" stroke="var(--muted)" strokeWidth="1.2" />
         <circle cx="130" cy="210" r="140" fill="none" stroke="#1C1C24" strokeWidth="1" />
 
         {/* the route */}
@@ -152,24 +152,24 @@ function AbroadArt({ still }: { still: boolean }) {
           id="kp-route"
           d="M48 118 Q130 18 212 104"
           fill="none"
-          stroke="#C9A84C"
+          stroke="var(--gold-ink)"
           strokeOpacity="0.35"
           strokeWidth="1.4"
           strokeDasharray="4 5"
         />
 
         {/* origin */}
-        <circle cx="48" cy="118" r="5" fill="#C9A84C" />
+        <circle cx="48" cy="118" r="5" fill="var(--gold-ink)" />
         <motion.circle
-          cx="48" cy="118" r="5" fill="none" stroke="#C9A84C" strokeWidth="1"
+          cx="48" cy="118" r="5" fill="none" stroke="var(--gold-ink)" strokeWidth="1"
           animate={still ? undefined : { r: [5, 16], opacity: [0.7, 0] }}
           transition={still ? undefined : { duration: 2.4, repeat: Infinity, ease: "easeOut" }}
         />
 
         {/* destination */}
-        <circle cx="212" cy="104" r="5" fill="#2ECC71" />
+        <circle cx="212" cy="104" r="5" fill="var(--good)" />
         <motion.circle
-          cx="212" cy="104" r="5" fill="none" stroke="#2ECC71" strokeWidth="1"
+          cx="212" cy="104" r="5" fill="none" stroke="var(--good)" strokeWidth="1"
           animate={still ? undefined : { r: [5, 16], opacity: [0.7, 0] }}
           transition={
             still ? undefined : { duration: 2.4, repeat: Infinity, ease: "easeOut", delay: 1.2 }
@@ -180,7 +180,7 @@ function AbroadArt({ still }: { still: boolean }) {
         {!still && (
           <motion.circle
             r="6"
-            fill="#E8C97A"
+            fill="var(--gold-ink)"
             animate={{ offsetDistance: ["0%", "100%"] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             style={{
@@ -189,7 +189,7 @@ function AbroadArt({ still }: { still: boolean }) {
             }}
           />
         )}
-        {still && <circle cx="130" cy="63" r="6" fill="#E8C97A" />}
+        {still && <circle cx="130" cy="63" r="6" fill="var(--gold-ink)" />}
       </svg>
     </div>
   );
@@ -201,11 +201,11 @@ function SafeArt({ still }: { still: boolean }) {
       <svg viewBox="0 0 220 140" className="w-full max-w-[250px] h-auto">
         {/* the vault */}
         <rect x="62" y="30" width="96" height="86" rx="12"
-              fill="#0E0E14" stroke="#C9A84C" strokeOpacity="0.4" strokeWidth="1.4" />
+              fill="var(--ink)" stroke="var(--gold-ink)" strokeOpacity="0.4" strokeWidth="1.4" />
         {/* the shackle, closing and opening */}
         <motion.path
           d="M88 34 V24 a22 22 0 0 1 44 0 V34"
-          fill="none" stroke="#C9A84C" strokeWidth="3" strokeLinecap="round"
+          fill="none" stroke="var(--gold-ink)" strokeWidth="3" strokeLinecap="round"
           animate={still ? undefined : { y: [0, 0, -9, -9, 0] }}
           transition={still ? undefined : { duration: 4.5, repeat: Infinity, times: [0, 0.5, 0.62, 0.9, 1] }}
         />
@@ -214,7 +214,7 @@ function SafeArt({ still }: { still: boolean }) {
           <motion.rect
             key={i}
             x="80" y={88 - i * 13} width="60" height="10" rx="3"
-            fill="#C9A84C" fillOpacity={0.75 - i * 0.18}
+            fill="var(--gold-ink)" fillOpacity={0.75 - i * 0.18}
             animate={still ? undefined : { x: [80, 80, 168], opacity: [1, 1, 0] }}
             transition={
               still
@@ -229,8 +229,8 @@ function SafeArt({ still }: { still: boolean }) {
           transition={still ? undefined : { duration: 4.5, repeat: Infinity, times: [0, 0.3, 0.55, 0.62] }}
         >
           <rect x="18" y="74" width="30" height="26" rx="4"
-                fill="#16161C" stroke="#2ECC71" strokeOpacity="0.6" strokeWidth="1.2" />
-          <path d="M18 84 H48" stroke="#2ECC71" strokeOpacity="0.6" strokeWidth="1.2" />
+                fill="var(--ink)" stroke="var(--good)" strokeOpacity="0.6" strokeWidth="1.2" />
+          <path d="M18 84 H48" stroke="var(--good)" strokeOpacity="0.6" strokeWidth="1.2" />
         </motion.g>
       </svg>
     </div>
@@ -244,7 +244,7 @@ function EarnArt({ still }: { still: boolean }) {
       {bars.map((h, i) => (
         <motion.div
           key={i}
-          className="w-[16px] rounded-t-[3px] bg-gradient-to-t from-[#C9A84C]/25 to-[#E8C97A]"
+          className="w-[16px] rounded-t-[3px] bg-gradient-to-t from-[var(--gold)]/25 to-[var(--gold-lift)]"
           style={{ height: still ? h : undefined }}
           animate={still ? undefined : { height: [10, h, h, 10] }}
           transition={
@@ -266,7 +266,7 @@ function AppsArt({ still }: { still: boolean }) {
         {tiles.map((i) => (
           <motion.div
             key={i}
-            className="w-9 h-9 rounded-[10px] border border-[#26262E] bg-[#16161C]"
+            className="w-9 h-9 rounded-[10px] border border-[var(--hairline)] bg-[var(--card)]"
             animate={
               still
                 ? undefined
@@ -285,7 +285,7 @@ function AppsArt({ still }: { still: boolean }) {
       </div>
       {/* the one balance underneath them all */}
       <motion.div
-        className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#C9A84C] to-transparent"
+        className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent"
         style={{ width: 150 }}
         animate={still ? undefined : { opacity: [0.3, 1, 0.3] }}
         transition={still ? undefined : { duration: 2.6, repeat: Infinity }}
@@ -620,7 +620,7 @@ function PayPhone({ pay, still }: { pay: Pay; still: boolean }) {
               <circle cx="92" cy="38" r="3.5" fill="#A8812A" fillOpacity="0.4" />
               <motion.circle
                 r="4.5"
-                fill="#C9A84C"
+                fill="var(--gold-ink)"
                 animate={{ offsetDistance: ["0%", "100%"] }}
                 transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
                 style={{ offsetPath: "path('M8 38 Q50 2 92 38')", offsetRotate: "0deg" }}
@@ -931,11 +931,14 @@ const SCENES: Scene[] = [
     // an empty field behind it — so this one is the flat colour, a street
     // assembled from the three cut-outs, and the product itself.
     illustration: {
-      alt: "A street with a tram going past, and a KobPay payment going through.",
+      base: "/hero/one-wallet.webp",
+      alt: "A tram stop in a tiled street, and a KobPay payment going through.",
+      // The painted street has its own tram and its own people, so the tram
+      // and the walker cut-outs are retired from here — two trams in one
+      // picture is worse than none. Only the birds are left, because the
+      // painting has a sky and nothing in it.
       layers: [
-        { src: "/hero/apps-swallows.webp", w: 8, top: 10, motion: "drift", from: 40, to: 108, seconds: 14, gap: 9 },
-        { src: "/hero/apps-tram.webp", w: 30, bottom: 7, left: 64, motion: "park" },
-        { src: "/hero/apps-walker.webp", w: 5, bottom: 7, left: 45, motion: "bob", seconds: 5 },
+        { src: "/hero/apps-swallows.webp", w: 7, top: 8, motion: "drift", from: 42, to: 108, seconds: 15, gap: 9 },
       ],
     },
     pay: { left: 50, bottom: 0, w: 19 },
@@ -1001,8 +1004,8 @@ function Copy({ scene }: { scene: Scene }) {
         className="inline-flex items-center gap-2 font-bold text-[13px] px-5 py-2.5 rounded-full transition-opacity hover:opacity-85"
         style={
           light
-            ? { backgroundColor: "#C9A84C", color: "#07070A" }
-            : { backgroundColor: "#07070A", color: "#F5F2EC" }
+            ? { backgroundColor: "var(--gold)", color: "var(--ink)" }
+            : { backgroundColor: "var(--page)", color: "var(--ink)" }
         }
       >
         {scene.cta}
@@ -1025,6 +1028,9 @@ export function HeroScene({ scene }: { scene: Scene }) {
 
   const art = failed ? undefined : scene.illustration;
   const c = scene.color;
+  // Which way this one drifts. Taken from the id so it is stable across
+  // renders and different for neighbouring scenes, rather than random.
+  const drift = (scene.id.charCodeAt(0) % 2 ? 1 : -1) * (1.1 + (scene.id.length % 3) * 0.2);
 
   return (
     <motion.section
@@ -1032,7 +1038,7 @@ export function HeroScene({ scene }: { scene: Scene }) {
       initial={still ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-3xl border border-white/10 mb-6 sm:mb-8"
+      className="relative overflow-hidden rounded-3xl border border-[var(--hairline)] mb-6 sm:mb-8"
       style={{ backgroundColor: c, ["--hero-accent" as string]: scene.accent }}
     >
       {/* The picture.
@@ -1058,6 +1064,28 @@ export function HeroScene({ scene }: { scene: Scene }) {
               ? "absolute top-0 h-full -left-1/3 w-[133.333%] md:left-0 md:w-full"
               : "absolute inset-0"
           }
+        >
+        {/* The painting breathes.
+         *
+         *  A still illustration under a moving phone looks like a loading
+         *  state, so the whole canvas drifts and swells over about half a
+         *  minute — far too slowly to watch on purpose, fast enough that
+         *  the picture is never quite the same twice while you read the
+         *  headline. Each scene drifts a different way so two of them in a
+         *  row do not pulse in time with each other.
+         *
+         *  The cut-outs are INSIDE this, so the sparrow stays on the
+         *  windowsill. Animating only the photograph would slide every one
+         *  of them off the thing it was placed on. The phone is outside,
+         *  because a phone that drifts is a phone you cannot press. */}
+        <motion.div
+          className="absolute inset-0"
+          animate={
+            still
+              ? undefined
+              : { scale: [1, 1.055, 1], x: ["0%", `${drift}%`, "0%"], y: ["0%", `${-drift * 0.5}%`, "0%"] }
+          }
+          transition={still ? undefined : { duration: 34, repeat: Infinity, ease: "easeInOut" }}
         >
           {art ? (
             <BaseArt art={art} onFail={() => setFailed(true)} />
@@ -1098,6 +1126,8 @@ export function HeroScene({ scene }: { scene: Scene }) {
               the open half of the picture, so none of them ever slides
               across the headline. */}
           {art && <MovingParts art={art} still={still} />}
+
+        </motion.div>
 
           {/* The product, in front of everything, and working. */}
           {scene.pay && <PayPhone pay={scene.pay} still={still} />}

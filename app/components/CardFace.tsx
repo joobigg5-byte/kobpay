@@ -51,10 +51,10 @@ export default function CardFace({ name, last4, expiry, status, limit, spent }: 
       <div
         className={`relative w-full aspect-[1.586] rounded-2xl overflow-hidden border transition-all ${
           frozen
-            ? "border-[#8FB8D4]/40 grayscale-[0.4] brightness-75"
+            ? "border-[var(--info)]/40 grayscale-[0.4] brightness-75"
             : issued
-            ? "border-[#C9A84C]/30"
-            : "border-[#26262E]"
+            ? "border-[var(--gold)]/30"
+            : "border-[var(--hairline)]"
         }`}
         style={{
           background: issued
@@ -75,11 +75,11 @@ export default function CardFace({ name, last4, expiry, status, limit, spent }: 
               KOB<span className="text-gold">PAY</span>
             </span>
             {frozen ? (
-              <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[#8FB8D4] bg-[#8FB8D4]/10 px-2 py-1 rounded-full">
+              <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[color:var(--info)] bg-[var(--info-tint)]/10 px-2 py-1 rounded-full">
                 <Snowflake size={10} /> Frozen
               </span>
             ) : !issued ? (
-              <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[#6B7280] bg-white/5 px-2 py-1 rounded-full">
+              <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[color:var(--muted)] bg-[var(--raise)] px-2 py-1 rounded-full">
                 <Lock size={10} /> Not issued
               </span>
             ) : null}
@@ -88,13 +88,13 @@ export default function CardFace({ name, last4, expiry, status, limit, spent }: 
           {/* The chip. Drawn rather than imported so it inherits the
               palette and costs nothing to load. */}
           <div className="flex items-center gap-4">
-            <div className="w-10 h-7 sm:w-12 sm:h-9 rounded-md bg-gradient-to-br from-[#E8C97A] to-[#8A6D2F] relative shrink-0">
+            <div className="w-10 h-7 sm:w-12 sm:h-9 rounded-md bg-gradient-to-br from-[var(--gold-lift)] to-[var(--gold-ink)] relative shrink-0">
               <div className="absolute inset-0 flex flex-col justify-evenly px-1.5">
-                <div className="h-px bg-[#07070A]/40" />
-                <div className="h-px bg-[#07070A]/40" />
-                <div className="h-px bg-[#07070A]/40" />
+                <div className="h-px bg-[var(--page)]/40" />
+                <div className="h-px bg-[var(--page)]/40" />
+                <div className="h-px bg-[var(--page)]/40" />
               </div>
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-4 sm:w-4 sm:h-5 border border-[#07070A]/40 rounded-sm" />
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-4 sm:w-4 sm:h-5 border border-[var(--line)]/40 rounded-sm" />
             </div>
           </div>
 
@@ -107,13 +107,13 @@ export default function CardFace({ name, last4, expiry, status, limit, spent }: 
 
             <div className="flex items-end justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[8px] font-mono uppercase tracking-[0.2em] text-[#6B7280] mb-0.5">
+                <p className="text-[8px] font-mono uppercase tracking-[0.2em] text-[color:var(--muted)] mb-0.5">
                   Card name
                 </p>
                 <p className="text-[11px] sm:text-xs font-bold text-warmwhite truncate">{name}</p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="text-[8px] font-mono uppercase tracking-[0.2em] text-[#6B7280] mb-0.5">
+                <p className="text-[8px] font-mono uppercase tracking-[0.2em] text-[color:var(--muted)] mb-0.5">
                   Expires
                 </p>
                 <p className="text-[11px] sm:text-xs font-mono text-warmwhite">{expiry ?? "••/••"}</p>
@@ -125,17 +125,17 @@ export default function CardFace({ name, last4, expiry, status, limit, spent }: 
 
       {/* Said under the card rather than on it, so the face stays a face. */}
       {!issued && (
-        <p className="text-[10px] text-[#6B7280] leading-relaxed mt-3 text-center px-2">
+        <p className="text-[10px] text-[color:var(--muted)] leading-relaxed mt-3 text-center px-2">
           Your card number appears here once it&rsquo;s issued. The name and limit
           are already set.
         </p>
       )}
 
       <div className="mt-4">
-        <div className="h-1.5 bg-[#07070A] rounded-full overflow-hidden border border-[#26262E]">
-          <div className="h-full bg-[#C9A84C] transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-1.5 bg-[var(--page)] rounded-full overflow-hidden border border-[var(--hairline)]">
+          <div className="h-full bg-[var(--gold)] transition-all" style={{ width: `${pct}%` }} />
         </div>
-        <p className="text-[13px] text-[#A0A0A8] mt-2 text-center">
+        <p className="text-[13px] text-[color:var(--body)] mt-2 text-center">
           {money(spent)} of {money(limit)} KPC used this month
         </p>
       </div>

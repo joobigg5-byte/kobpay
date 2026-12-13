@@ -55,7 +55,7 @@ export default function BottomNav() {
   const bar = (
     <nav
       aria-label="Primary"
-      className="md:hidden fixed bottom-0 inset-x-0 z-[90] bg-[#07070A]/95 backdrop-blur-xl border-t border-[#26262E]"
+      className="md:hidden fixed bottom-0 inset-x-0 z-[90] bg-[var(--page)]/95 backdrop-blur-xl border-t border-[var(--hairline)]"
       // Keeps the bar clear of the home indicator on phones that have one,
       // and costs nothing on phones that do not.
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
@@ -74,7 +74,7 @@ export default function BottomNav() {
               // 56px of height keeps every target above the 44px minimum
               // that is comfortable to hit without looking.
               className={`flex flex-col items-center justify-center gap-1 h-14 text-[9px] font-mono uppercase tracking-[0.12em] transition-colors ${
-                active ? "text-[#C9A84C]" : "text-[#6B7280] hover:text-[#A0A0A8]"
+                active ? "text-[color:var(--gold-ink)]" : "text-[color:var(--muted)] hover:text-[color:var(--body)]"
               }`}
             >
               {item.icon}

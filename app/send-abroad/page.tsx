@@ -257,53 +257,53 @@ export default function SendAbroadPage() {
     (rail?.kind !== "bank" || Boolean(bankCode));
 
   return (
-    <div className="min-h-[100dvh] bg-[#07070A] text-white flex flex-col items-center justify-center p-5 lg:p-8 font-sans relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-[#C9A84C]/5 via-transparent to-[#2ECC71]/5 rounded-full blur-[100px] pointer-events-none" />
+    <div className="min-h-[100dvh] bg-[var(--page)] text-[color:var(--ink)] flex flex-col items-center justify-center p-5 lg:p-8 font-sans relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-[var(--gold)]/5 via-transparent to-[var(--good)]/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="bg-[#16161C]/80 backdrop-blur-xl border border-[#26262E] p-8 lg:p-10 rounded-[2rem] shadow-[0_0_80px_rgba(0,0,0,0.8)] max-w-lg w-full relative z-10">
+      <div className="bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--hairline)] p-8 lg:p-10 rounded-[2rem] shadow-[0_0_80px_rgba(0,0,0,0.8)] max-w-lg w-full relative z-10">
         <div className="flex justify-between items-center mb-8">
           <Link
             href="/"
-            className="text-[#A0A0A8] hover:text-[#C9A84C] transition-colors p-2 bg-[#26262E] rounded-lg border border-[#33333C]"
+            className="text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors p-2 bg-[var(--raise)] rounded-lg border border-[var(--line)]"
           >
             <ArrowLeft size={20} />
           </Link>
           <AppMenu />
         </div>
 
-        <h1 className="font-display text-4xl font-light tracking-tight mb-2 text-white">
+        <h1 className="font-display text-4xl font-light tracking-tight mb-2 text-[color:var(--ink)]">
           {t("sendAbroad.title", "Send Abroad")}
         </h1>
-        <p className="text-[13px] text-[#A0A0A8] mb-6">
+        <p className="text-[13px] text-[color:var(--body)] mb-6">
           Cash into someone&apos;s mobile wallet or bank account. They need no
           KobPay account.
         </p>
 
         {userId && balance !== null && (
-          <div className="bg-[#07070A] border border-[#26262E] p-4 rounded-xl flex justify-between items-center mb-6">
-            <span className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+          <div className="bg-[var(--page)] border border-[var(--hairline)] p-4 rounded-xl flex justify-between items-center mb-6">
+            <span className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
               Available
             </span>
-            <span className="text-lg font-black font-mono text-[#C9A84C]">
+            <span className="text-lg font-black font-mono text-[color:var(--gold-ink)]">
               {balance.toLocaleString()} KPC
             </span>
           </div>
         )}
 
         {!userId ? (
-          <div className="bg-[#16161C] border border-[#26262E] p-7 rounded-2xl text-center">
-            <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+          <div className="bg-[var(--card)] border border-[var(--hairline)] p-7 rounded-2xl text-center">
+            <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
               Please{" "}
-              <Link href="/auth" className="text-[#C9A84C] underline">
+              <Link href="/auth" className="text-[color:var(--gold-ink)] underline">
                 sign in
               </Link>{" "}
               to send money abroad.
             </p>
           </div>
         ) : loaded && countries.length === 0 ? (
-          <div className="bg-[#C9A84C]/10 border border-[#C9A84C]/30 p-5 rounded-xl flex items-start gap-3">
-            <AlertCircle className="text-[#C9A84C] shrink-0 mt-0.5" size={16} />
-            <p className="text-[12px] text-[#C9A84C] leading-relaxed">
+          <div className="bg-[var(--gold)]/10 border border-[var(--gold)]/30 p-5 rounded-xl flex items-start gap-3">
+            <AlertCircle className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" size={16} />
+            <p className="text-[12px] text-[color:var(--gold-ink)] leading-relaxed">
               Sending abroad isn&apos;t open yet. Your KPC is unaffected — you
               can still send it to other KobPay accounts and cash out.
             </p>
@@ -311,13 +311,13 @@ export default function SendAbroadPage() {
         ) : (
           <div className="space-y-5">
             <div className="space-y-2">
-              <label className="text-[13px] text-[#A0A0A8] ml-1">
+              <label className="text-[13px] text-[color:var(--body)] ml-1">
                 {t("sendAbroad.where", "Where are they?")}
               </label>
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C]"
+                className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)]"
               >
                 {/* Present and disabled, so nothing is preselected and the
                     empty state reads as a question rather than a glitch. */}
@@ -351,7 +351,7 @@ export default function SendAbroadPage() {
                   </optgroup>
                 )}
               </select>
-              <p className="text-[12px] text-[#72727A] ml-1">
+              <p className="text-[12px] text-[color:var(--muted)] ml-1">
                 {open.length} {open.length === 1 ? "country" : "countries"} open
                 today. The rest are waiting on a payout partner — pick yours and
                 tell us, and it moves up the list.
@@ -372,13 +372,13 @@ export default function SendAbroadPage() {
 
             {chosen?.reachable && rails.length > 1 && (
               <div className="space-y-2">
-                <label className="text-[13px] text-[#A0A0A8] ml-1">
+                <label className="text-[13px] text-[color:var(--body)] ml-1">
                   {t("sendAbroad.how", "How should they get it?")}
                 </label>
                 <select
                   value={railCode}
                   onChange={(e) => setRailCode(e.target.value)}
-                  className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C]"
+                  className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)]"
                 >
                   {rails.map((r) => (
                     <option key={r.code} value={r.code}>
@@ -391,21 +391,21 @@ export default function SendAbroadPage() {
 
             {chosen?.reachable && (
             <div className="space-y-2">
-              <label className="text-[13px] text-[#A0A0A8] ml-1">
+              <label className="text-[13px] text-[color:var(--body)] ml-1">
                 {t("sendAbroad.who", "Who is it for?")}
               </label>
               <input
                 value={recipient}
                 onChange={(e) => setRecipient(e.target.value)}
                 placeholder={t("sendAbroad.theirName", "Their name")}
-                className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C] placeholder:text-[#33333C]"
+                className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)] placeholder:text-[color:var(--muted)]"
               />
             </div>
             )}
 
             {rail && (
               <div className="space-y-2">
-                <label className="text-[13px] text-[#A0A0A8] ml-1">
+                <label className="text-[13px] text-[color:var(--body)] ml-1">
                   {rail.destination_label}
                 </label>
                 <input
@@ -414,27 +414,27 @@ export default function SendAbroadPage() {
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder={rail.destination_label}
-                  className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C] placeholder:text-[#33333C]"
+                  className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)] placeholder:text-[color:var(--muted)]"
                 />
               </div>
             )}
 
             {rail?.kind === "bank" && (
               <div className="space-y-2">
-                <label className="text-[13px] text-[#A0A0A8] ml-1">Bank code</label>
+                <label className="text-[13px] text-[color:var(--body)] ml-1">Bank code</label>
                 <input
                   inputMode="numeric"
                   value={bankCode}
                   onChange={(e) => setBankCode(e.target.value)}
                   placeholder="Their bank's code"
-                  className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C] placeholder:text-[#33333C]"
+                  className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[var(--gold)] placeholder:text-[color:var(--muted)]"
                 />
               </div>
             )}
 
             {chosen?.reachable && (
             <div className="space-y-2">
-              <label className="text-[13px] text-[#A0A0A8] ml-1">
+              <label className="text-[13px] text-[color:var(--body)] ml-1">
                 {t("sendAbroad.howMuch", "How much are you sending?")}
               </label>
               <div className="relative">
@@ -445,31 +445,31 @@ export default function SendAbroadPage() {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0.00"
-                  className="w-full bg-[#07070A] border border-[#33333C] rounded-xl pl-4 pr-16 py-4 text-xl font-black font-mono text-white outline-none focus:border-[#C9A84C] placeholder:text-[#33333C]"
+                  className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl pl-4 pr-16 py-4 text-xl font-black font-mono text-white outline-none focus:border-[var(--gold)] placeholder:text-[color:var(--muted)]"
                 />
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[#C9A84C] tracking-widest">
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[color:var(--gold-ink)] tracking-widest">
                   KPC
                 </div>
               </div>
-              <p className="text-[11px] text-[#72727A] ml-1">1 KPC = US$1.</p>
+              <p className="text-[11px] text-[color:var(--muted)] ml-1">1 KPC = US$1.</p>
             </div>
             )}
 
             {quoting && (
-              <div className="flex items-center gap-2 text-[11px] font-mono text-[#72727A] uppercase tracking-widest">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-[color:var(--muted)] uppercase tracking-widest">
                 <Loader2 size={12} className="animate-spin" /> Pricing…
               </div>
             )}
 
             {quoteError && !quoting && (
-              <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl flex items-start gap-3 text-[#E74C3C]">
+              <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--bad)]">
                 <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 <span className="text-[12px] leading-relaxed">{quoteError}</span>
               </div>
             )}
 
             {quote && !quoting && (
-              <div className="bg-[#07070A] border border-[#26262E] rounded-xl p-4 space-y-2.5">
+              <div className="bg-[var(--page)] border border-[var(--hairline)] rounded-xl p-4 space-y-2.5">
                 <Line
                   label="Rate"
                   value={`1 KPC = ${Number(quote.rate).toLocaleString(undefined, {
@@ -477,11 +477,11 @@ export default function SendAbroadPage() {
                   })} ${quote.currency}`}
                 />
                 <Line label="You send" value={`${quote.you_send_kpc} KPC`} />
-                <div className="pt-2.5 border-t border-[#26262E] flex justify-between items-baseline">
-                  <span className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+                <div className="pt-2.5 border-t border-[var(--hairline)] flex justify-between items-baseline">
+                  <span className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
                     They receive
                   </span>
-                  <span className="text-lg font-black font-mono text-[#C9A84C]">
+                  <span className="text-lg font-black font-mono text-[color:var(--gold-ink)]">
                     {Number(quote.they_receive).toLocaleString(undefined, {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
@@ -489,7 +489,7 @@ export default function SendAbroadPage() {
                     {quote.currency}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#72727A] pt-1">
+                <p className="text-[11px] text-[color:var(--muted)] pt-1">
                   Priced again when you confirm, so a rate that has moved cannot
                   be sent at the old one.
                 </p>
@@ -497,7 +497,7 @@ export default function SendAbroadPage() {
             )}
 
             {shortOfFunds && (
-              <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl text-[12px] text-[#E74C3C]">
+              <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl text-[12px] text-[color:var(--bad)]">
                 That is more than your available balance. Money from a recent
                 card top-up is held until it settles.
               </div>
@@ -508,17 +508,17 @@ export default function SendAbroadPage() {
                 type="button"
                 disabled={!canPreview}
                 onClick={() => setConfirming(true)}
-                className="w-full py-4 bg-[#C9A84C] disabled:bg-[#33333C] disabled:text-[#A0A0A8] text-[#07070A] hover:bg-[#F59E0B] transition-all rounded-xl font-mono text-xs uppercase font-black tracking-[0.2em]"
+                className="w-full py-4 bg-[var(--gold)] disabled:bg-[var(--sunken)] disabled:text-[color:var(--body)] text-[color:var(--ink)] hover:bg-[var(--warn)] transition-all rounded-xl font-mono text-xs uppercase font-black tracking-[0.2em]"
               >
                 Preview
               </button>
             ) : (
-              <div className="space-y-3 bg-[#16161C] border border-[#C9A84C]/30 rounded-xl p-4">
-                <p className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+              <div className="space-y-3 bg-[var(--card)] border border-[var(--gold)]/30 rounded-xl p-4">
+                <p className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
                   Check this carefully
                 </p>
-                <p className="text-[13px] text-white leading-relaxed">
-                  <span className="font-mono font-bold text-[#C9A84C]">
+                <p className="text-[13px] text-[color:var(--ink)] leading-relaxed">
+                  <span className="font-mono font-bold text-[color:var(--gold-ink)]">
                     {quote &&
                       Number(quote.they_receive).toLocaleString(undefined, {
                         minimumFractionDigits: 2,
@@ -529,14 +529,14 @@ export default function SendAbroadPage() {
                   to {recipient || "the number below"} by {rail?.label} in{" "}
                   {quote?.country}.
                 </p>
-                <p className="text-[11px] font-mono text-[#A0A0A8] break-all bg-[#07070A] border border-[#26262E] rounded-lg p-3">
+                <p className="text-[11px] font-mono text-[color:var(--body)] break-all bg-[var(--page)] border border-[var(--hairline)] rounded-lg p-3">
                   {destination}
                 </p>
                 <div className="flex gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setConfirming(false)}
-                    className="flex-1 py-3 border border-[#33333C] rounded-xl text-[10px] font-mono uppercase tracking-[0.15em] text-[#A0A0A8] hover:text-white"
+                    className="flex-1 py-3 border border-[var(--line)] rounded-xl text-[10px] font-mono uppercase tracking-[0.15em] text-[color:var(--body)] hover:text-[color:var(--ink)]"
                   >
                     Back
                   </button>
@@ -544,7 +544,7 @@ export default function SendAbroadPage() {
                     type="button"
                     onClick={confirm}
                     disabled={submitting}
-                    className="flex-1 py-3 bg-[#C9A84C] disabled:bg-[#33333C] text-[#07070A] rounded-xl font-mono text-[10px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
+                    className="flex-1 py-3 bg-[var(--gold)] disabled:bg-[var(--sunken)] text-[color:var(--ink)] rounded-xl font-mono text-[10px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
                   >
                     {submitting && <Loader2 size={14} className="animate-spin" />}
                     Send
@@ -554,7 +554,7 @@ export default function SendAbroadPage() {
             )}
 
             {sent && (
-              <div className="bg-[#2ECC71]/10 border border-[#2ECC71]/30 p-4 rounded-xl flex items-start gap-3 text-[#2ECC71]">
+              <div className="bg-[var(--good)]/10 border border-[var(--good)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--good)]">
                 <CheckCircle2 size={18} className="shrink-0 mt-0.5" />
                 <span className="text-[12px] leading-relaxed">
                   On its way — {sent.currency}{" "}
@@ -568,7 +568,7 @@ export default function SendAbroadPage() {
             )}
 
             {error && (
-              <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl flex items-start gap-3 text-[#E74C3C]">
+              <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--bad)]">
                 <AlertCircle size={18} className="shrink-0 mt-0.5" />
                 <span className="text-[12px] leading-relaxed">{error}</span>
               </div>
@@ -576,29 +576,29 @@ export default function SendAbroadPage() {
 
             {recent.length > 0 && (
               <div className="pt-2">
-                <p className="text-[8px] font-mono text-[#72727A] uppercase tracking-[0.25em] mb-2 ml-1">
+                <p className="text-[8px] font-mono text-[color:var(--muted)] uppercase tracking-[0.25em] mb-2 ml-1">
                   Recent
                 </p>
                 <div className="space-y-1.5">
                   {recent.map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center justify-between bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5"
+                      className="flex items-center justify-between bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5"
                     >
                       <div className="min-w-0">
-                        <p className="text-[12px] text-white truncate">
+                        <p className="text-[12px] text-[color:var(--ink)] truncate">
                           {t.recipient_name || t.destination}
                         </p>
-                        <p className="text-[10px] font-mono text-[#72727A] truncate">
+                        <p className="text-[10px] font-mono text-[color:var(--muted)] truncate">
                           {t.rail_label}
                           {t.country_name ? ` · ${t.country_name}` : ""}
                         </p>
                       </div>
                       <div className="text-right shrink-0 ml-3">
-                        <p className="text-[12px] font-mono text-[#C9A84C]">
+                        <p className="text-[12px] font-mono text-[color:var(--gold-ink)]">
                           {t.fiat_currency} {Number(t.amount_fiat ?? 0).toLocaleString()}
                         </p>
-                        <p className="text-[10px] font-mono text-[#72727A] flex items-center gap-1 justify-end">
+                        <p className="text-[10px] font-mono text-[color:var(--muted)] flex items-center gap-1 justify-end">
                           {t.status === "pending" && <Clock size={9} />}
                           {t.status}
                         </p>
@@ -610,7 +610,7 @@ export default function SendAbroadPage() {
             )}
 
             {chosen?.reachable && (
-            <p className="text-[11px] text-[#72727A] leading-relaxed flex items-start gap-2 pt-1">
+            <p className="text-[11px] text-[color:var(--muted)] leading-relaxed flex items-start gap-2 pt-1">
               <Globe size={13} className="shrink-0 mt-0.5" />
               Money from a card top-up has to settle before it can be sent
               abroad.
@@ -690,14 +690,14 @@ function CardWaiting({
 
   return (
     <div className="space-y-4">
-      <div className="bg-[#16161C] border border-[#26262E] rounded-xl p-5 space-y-4">
+      <div className="bg-[var(--card)] border border-[var(--hairline)] rounded-xl p-5 space-y-4">
         <div className="flex items-start gap-3">
-          <CreditCard className="text-[#C9A84C] shrink-0 mt-0.5" size={18} />
+          <CreditCard className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" size={18} />
           <div className="min-w-0">
-            <p className="text-sm text-white font-medium">
+            <p className="text-sm text-[color:var(--ink)] font-medium">
               {t("sendAbroad.cardComing", "Card payout to")} {country.name}
             </p>
-            <p className="text-[12px] text-[#A0A0A8] leading-relaxed mt-1">
+            <p className="text-[12px] text-[color:var(--body)] leading-relaxed mt-1">
               Straight to their debit card — no bank details, no account
               number, nothing for them to set up. We are finishing the payout
               partner that makes this work in {country.name}.
@@ -709,22 +709,22 @@ function CardWaiting({
             read, stored or sent — the real version puts the card number
             into the provider's own field so it never reaches us at all. */}
         <div className="space-y-2 opacity-40 pointer-events-none select-none">
-          <label className="text-[13px] text-[#A0A0A8] ml-1">
+          <label className="text-[13px] text-[color:var(--body)] ml-1">
             {t("sendAbroad.theirCard", "Their card number")}
           </label>
-          <div className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-[#33333C]">
+          <div className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--muted)]">
             •••• •••• •••• ••••
           </div>
-          <label className="text-[13px] text-[#A0A0A8] ml-1 block pt-2">
+          <label className="text-[13px] text-[color:var(--body)] ml-1 block pt-2">
             Their name
           </label>
-          <div className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-[#33333C]">
+          <div className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--muted)]">
             As printed on the card
           </div>
         </div>
 
         <div className="space-y-2">
-          <label className="text-[13px] text-[#A0A0A8] ml-1">
+          <label className="text-[13px] text-[color:var(--body)] ml-1">
             {t("sendAbroad.wouldSend", "How much would you send?")}
           </label>
           <div className="relative">
@@ -735,13 +735,13 @@ function CardWaiting({
               value={amount}
               onChange={(e) => onAmountChange(e.target.value)}
               placeholder="0.00"
-              className="w-full bg-[#07070A] border border-[#33333C] rounded-xl pl-4 pr-16 py-4 text-xl font-black font-mono text-white outline-none focus:border-[#C9A84C] placeholder:text-[#33333C]"
+              className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl pl-4 pr-16 py-4 text-xl font-black font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)] placeholder:text-[color:var(--muted)]"
             />
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[#C9A84C] tracking-widest">
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[color:var(--gold-ink)] tracking-widest">
               KPC
             </div>
           </div>
-          <p className="text-[11px] text-[#72727A] ml-1">
+          <p className="text-[11px] text-[color:var(--muted)] ml-1">
             Telling us the amount is what moves {country.name} up the list —
             we open the corridors with the most money waiting first.
           </p>
@@ -749,13 +749,13 @@ function CardWaiting({
       </div>
 
       {failed && (
-        <p className="text-[12px] text-[#E74C3C] leading-relaxed">{failed}</p>
+        <p className="text-[12px] text-[color:var(--bad)] leading-relaxed">{failed}</p>
       )}
 
       {asked ? (
-        <div className="bg-[#C9A84C]/10 border border-[#C9A84C]/30 p-4 rounded-xl flex items-start gap-3">
-          <CheckCircle2 className="text-[#C9A84C] shrink-0 mt-0.5" size={16} />
-          <span className="text-[12px] text-[#C9A84C] leading-relaxed">
+        <div className="bg-[var(--gold)]/10 border border-[var(--gold)]/30 p-4 rounded-xl flex items-start gap-3">
+          <CheckCircle2 className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" size={16} />
+          <span className="text-[12px] text-[color:var(--gold-ink)] leading-relaxed">
             Noted — {country.name} is on the list
             {waitingCount && waitingCount > 1
               ? `, along with ${waitingCount - 1} other ${
@@ -771,14 +771,14 @@ function CardWaiting({
           type="button"
           onClick={ask}
           disabled={asking}
-          className="w-full py-4 bg-[#C9A84C] disabled:bg-[#33333C] disabled:text-[#72727A] text-[#07070A] rounded-xl font-mono text-[11px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
+          className="w-full py-4 bg-[var(--gold)] disabled:bg-[var(--sunken)] disabled:text-[color:var(--muted)] text-[color:var(--ink)] rounded-xl font-mono text-[11px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
         >
           {asking && <Loader2 size={14} className="animate-spin" />}
           {t("sendAbroad.tellUs", "Tell us you need")} {country.name}
         </button>
       )}
 
-      <p className="text-[11px] text-[#72727A] leading-relaxed flex items-start gap-2">
+      <p className="text-[11px] text-[color:var(--muted)] leading-relaxed flex items-start gap-2">
         <AlertCircle size={13} className="shrink-0 mt-0.5" />
         Nothing is charged and no card details are taken. Your KPC is
         untouched — you can still send it to other KobPay accounts and cash
@@ -791,10 +791,10 @@ function CardWaiting({
 function Line({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between items-baseline">
-      <span className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+      <span className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
         {label}
       </span>
-      <span className="text-[13px] font-mono text-white">{value}</span>
+      <span className="text-[13px] font-mono text-[color:var(--ink)]">{value}</span>
     </div>
   );
 }

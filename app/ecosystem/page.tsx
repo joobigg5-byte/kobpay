@@ -61,8 +61,8 @@ export default function EcosystemPage() {
           name: a.name,
           desc: a.tagline ?? "",
           icon: Rocket,
-          color: "text-[#C9A84C]",
-          border: "hover:border-[#C9A84C]",
+          color: "text-[color:var(--gold-ink)]",
+          border: "hover:border-[var(--gold)]",
         })),
       );
       setLoading(false);
@@ -95,7 +95,7 @@ export default function EcosystemPage() {
         /url_check/i.test(error.message)
           ? "That link does not look right. It needs to start with https://"
           : error.message,
-        { style: { background: '#E74C3C', color: '#07070A', fontWeight: 'bold', fontSize: '12px', fontFamily: 'monospace' } },
+        { style: { background: 'var(--bad)', color: 'var(--ink)', fontWeight: 'bold', fontSize: '12px', fontFamily: 'monospace' } },
       );
       return;
     }
@@ -104,35 +104,35 @@ export default function EcosystemPage() {
     setIsAdminOpen(false);
     load();
     toast.success(`${name} added`, {
-      style: { background: '#2ECC71', color: '#07070A', fontWeight: 'bold', fontSize: '12px', fontFamily: 'monospace' }
+      style: { background: 'var(--good)', color: 'var(--ink)', fontWeight: 'bold', fontSize: '12px', fontFamily: 'monospace' }
     });
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#07070A] text-white p-4 lg:p-6 lg:p-10 font-sans relative">
+    <div className="min-h-[100dvh] bg-[var(--page)] text-[color:var(--ink)] p-4 lg:p-6 lg:p-10 font-sans relative">
       <Toaster position="top-center" />
 
       {/* --- HEADER SECTION --- */}
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
           <div className="flex items-center gap-4">
-            <Link href="/" className="p-3 bg-[#16161C] rounded-xl border border-[#26262E] hover:border-[#C9A84C] transition-colors">
+            <Link href="/" className="p-3 bg-[var(--card)] rounded-xl border border-[var(--hairline)] hover:border-[var(--gold)] transition-colors">
               <ArrowLeft size={20} />
             </Link>
             <AppMenu />
             <div>
               <h1 className="font-display text-4xl font-light tracking-tight flex items-center gap-3">
-                <Layers className="text-[#C9A84C]" size={28} /> Apps that take KPC
+                <Layers className="text-[color:var(--gold-ink)]" size={28} /> Apps that take KPC
               </h1>
-              <p className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-[0.3em] mt-1">Verified Protocol Directory</p>
+              <p className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-[0.3em] mt-1">Verified Protocol Directory</p>
             </div>
           </div>
 
           <button 
             onClick={() => setIsAdminOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#16161C] border border-[#26262E] rounded-full text-[10px] font-mono font-bold uppercase tracking-widest hover:bg-[#26262E] hover:border-[#C9A84C] transition-all shadow-[0_0_20px_rgba(253,184,19,0.1)]"
+            className="flex items-center gap-2 px-5 py-2.5 bg-[var(--card)] border border-[var(--hairline)] rounded-full text-[10px] font-mono font-bold uppercase tracking-widest hover:bg-[var(--raise)] hover:border-[var(--gold)] transition-all shadow-[var(--lift-2)]"
           >
-            <Plus size={14} className="text-[#C9A84C]" /> Register Protocol
+            <Plus size={14} className="text-[color:var(--gold-ink)]" /> Register Protocol
           </button>
         </div>
 
@@ -140,8 +140,8 @@ export default function EcosystemPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
           <AnimatePresence>
             {!loading && dapps.length === 0 && (
-              <div className="col-span-full bg-[#16161C] border border-[#26262E] rounded-2xl p-8 text-center">
-                <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+              <div className="col-span-full bg-[var(--card)] border border-[var(--hairline)] rounded-2xl p-8 text-center">
+                <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
                   No apps have joined yet. When one does, it appears here.
                 </p>
               </div>
@@ -157,7 +157,7 @@ export default function EcosystemPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className={`bg-[#16161C]/60 backdrop-blur-xl border border-[#26262E] p-8 rounded-[2rem] transition-all duration-300 group cursor-pointer hover:-translate-y-2 hover:border-[#C9A84C]/50 relative overflow-hidden shadow-2xl`}
+                  className={`bg-[var(--card)]/60 backdrop-blur-xl border border-[var(--hairline)] p-8 rounded-[2rem] transition-all duration-300 group cursor-pointer hover:-translate-y-2 hover:border-[var(--gold)]/50 relative overflow-hidden shadow-2xl`}
                 >
                   {/* Background Watermark Icon */}
                   <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-10 transition-opacity">
@@ -165,12 +165,12 @@ export default function EcosystemPage() {
                   </div>
                   
                   {/* Primary Icon */}
-                  <div className={`w-14 h-14 bg-[#07070A] rounded-2xl flex items-center justify-center mb-6 border border-[#33333C] group-hover:scale-110 transition-transform text-[#C9A84C]`}>
+                  <div className={`w-14 h-14 bg-[var(--page)] rounded-2xl flex items-center justify-center mb-6 border border-[var(--line)] group-hover:scale-110 transition-transform text-[color:var(--gold-ink)]`}>
                     <Icon size={28} />
                   </div>
 
-                  <h3 className="text-2xl font-display font-light text-white mb-2 tracking-tight">{app.name}</h3>
-                  <p className="text-[10px] font-mono text-[#A0A0A8] uppercase leading-relaxed mb-4 min-h-[2.5rem]">
+                  <h3 className="text-2xl font-display font-light text-[color:var(--ink)] mb-2 tracking-tight">{app.name}</h3>
+                  <p className="text-[10px] font-mono text-[color:var(--body)] uppercase leading-relaxed mb-4 min-h-[2.5rem]">
                     {app.tagline ?? (children.length > 0
                       ? `Home to ${children.length} app${children.length === 1 ? "" : "s"}.`
                       : "")}
@@ -180,22 +180,22 @@ export default function EcosystemPage() {
                   {children.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {children.slice(0, 12).map((c) => (
-                        <span key={c.slug} className="text-[8px] font-mono uppercase tracking-[0.1em] px-2 py-1 rounded bg-[#26262E] text-[#A0A0A8]">
+                        <span key={c.slug} className="text-[8px] font-mono uppercase tracking-[0.1em] px-2 py-1 rounded bg-[var(--raise)] text-[color:var(--body)]">
                           {c.name}
                         </span>
                       ))}
                       {children.length > 12 && (
-                        <span className="text-[8px] font-mono uppercase tracking-[0.1em] px-2 py-1 text-[#72727A]">
+                        <span className="text-[8px] font-mono uppercase tracking-[0.1em] px-2 py-1 text-[color:var(--muted)]">
                           +{children.length - 12} more
                         </span>
                       )}
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between pt-6 border-t border-[#26262E] gap-3">
+                  <div className="flex items-center justify-between pt-6 border-t border-[var(--hairline)] gap-3">
                     {/* Being live and taking KPC are different facts. */}
-                    <span className={`text-[9px] font-mono flex items-center gap-1.5 uppercase tracking-widest ${app.takes_kpc ? "text-[#2ECC71]" : "text-[#A0A0A8]"}`}>
-                      <Zap size={10} className={app.takes_kpc ? "fill-[#2ECC71]" : ""} />
+                    <span className={`text-[9px] font-mono flex items-center gap-1.5 uppercase tracking-widest ${app.takes_kpc ? "text-[color:var(--good)]" : "text-[color:var(--body)]"}`}>
+                      <Zap size={10} className={app.takes_kpc ? "fill-[var(--good)]" : ""} />
                       {app.takes_kpc ? "Takes KPC" : "Not on KobPay yet"}
                     </span>
                     {app.url ? (
@@ -203,12 +203,12 @@ export default function EcosystemPage() {
                         href={app.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[9px] font-mono font-bold text-[#C9A84C] uppercase tracking-[0.2em] group-hover:underline shrink-0"
+                        className="text-[9px] font-mono font-bold text-[color:var(--gold-ink)] uppercase tracking-[0.2em] group-hover:underline shrink-0"
                       >
                         Open
                       </a>
                     ) : (
-                      <span className="text-[9px] font-mono text-[#72727A] uppercase tracking-[0.2em] shrink-0">
+                      <span className="text-[9px] font-mono text-[color:var(--muted)] uppercase tracking-[0.2em] shrink-0">
                         No link yet
                       </span>
                     )}
@@ -228,45 +228,45 @@ export default function EcosystemPage() {
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }} 
-              className="fixed inset-0 bg-[#07070A]/80 backdrop-blur-sm z-[100]" 
+              className="fixed inset-0 bg-[var(--page)]/80 backdrop-blur-sm z-[100]" 
               onClick={() => setIsAdminOpen(false)} 
             />
             <motion.div 
               initial={{ x: '100%' }} 
               animate={{ x: 0 }} 
               exit={{ x: '100%' }} 
-              className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#16161C] border-l border-[#26262E] z-[101] p-10 shadow-2xl"
+              className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[var(--card)] border-l border-[var(--hairline)] z-[101] p-10 shadow-2xl"
             >
               <div className="flex justify-between items-center mb-10">
                 <h2 className="text-2xl font-display font-light flex items-center gap-3 tracking-tight">
-                  <Code className="text-[#C9A84C]" /> Deployment Registry
+                  <Code className="text-[color:var(--gold-ink)]" /> Deployment Registry
                 </h2>
-                <button onClick={() => setIsAdminOpen(false)} className="text-[#A0A0A8] hover:text-white transition-colors">
+                <button onClick={() => setIsAdminOpen(false)} className="text-[color:var(--body)] hover:text-[color:var(--ink)] transition-colors">
                   <X size={20} />
                 </button>
               </div>
               
               <div className="space-y-8">
                 <div>
-                  <label className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-[0.3em] block mb-4">Protocol Identifier</label>
+                  <label className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-[0.3em] block mb-4">Protocol Identifier</label>
                   <input 
                     autoFocus
                     value={newAppName}
                     onChange={(e) => setNewAppName(e.target.value)}
                     placeholder="E.G. KOB-LENDING"
-                    className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-5 py-4 text-xs font-mono text-white focus:border-[#C9A84C] outline-none transition-all placeholder:text-[#33333C]"
+                    className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-5 py-4 text-xs font-mono text-[color:var(--ink)] focus:border-[var(--gold)] outline-none transition-all placeholder:text-[color:var(--muted)]"
                   />
                 </div>
                 
-                <div className="p-6 bg-[#07070A] border border-dashed border-[#33333C] rounded-2xl">
-                  <p className="text-[12px] text-[#A0A0A8] leading-relaxed">
+                <div className="p-6 bg-[var(--page)] border border-dashed border-[var(--line)] rounded-2xl">
+                  <p className="text-[12px] text-[color:var(--body)] leading-relaxed">
                     A preview, visible only to you.
                   </p>
                 </div>
 
                 <button 
                   onClick={addApp}
-                  className="w-full py-5 bg-[#C9A84C] text-[#07070A] font-black font-mono text-[11px] uppercase tracking-[0.2em] rounded-xl hover:bg-[#F59E0B] transition-all shadow-[0_0_30px_rgba(253,184,19,0.2)]"
+                  className="w-full py-5 bg-[var(--gold)] text-[color:var(--ink)] font-black font-mono text-[11px] uppercase tracking-[0.2em] rounded-xl hover:bg-[var(--warn)] transition-all shadow-[var(--lift-2)]"
                 >
                   Add this app
                 </button>

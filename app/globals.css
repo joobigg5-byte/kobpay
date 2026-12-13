@@ -1,84 +1,205 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Syne:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ===========================================================================
    KOBPAY DESIGN TOKENS
-   Taken from the app.kobpay.app design so the live app and the design are
-   one thing rather than two. Hex values are not repeated in components any
-   more — they are referenced through these names, so a palette change is one
-   edit instead of a search across twenty files.
+
+   Every colour in the interface is named here by the JOB IT DOES, not by what
+   it looks like. --page is the page, whatever colour a page happens to be
+   this year; --ink is the writing on it. The old names said --ink for black
+   and --white for the text, which held right up until the day the dashboard
+   went light, and then every name in the file was a lie.
+
+   Components reference these names. When a hex appears in a component it is
+   a bug, and the sweep that produced this file removed two thousand of them.
    =========================================================================== */
 
 :root {
-  /* Surfaces, darkest to lightest */
-  --ink:        #07070A;
-  --deep:       #0E0E14;
-  --surface:    #141419;
-  --card:       #1A1A22;
-  --card2:      #1E1E28;
+  /* ---- Surfaces. Light, and tinted rather than grey: a lilac-white page
+          with white cards on it reads softer than white on white, and gives
+          a card an edge without needing a border round it. */
+  --page:       #FAF7FD;
+  --card:       #FFFFFF;
+  --raise:      #F6F1FB;   /* a card sitting on a card, inputs, table stripes */
+  --sunken:     #F1EAF8;   /* wells, track backgrounds, disabled fills */
 
-  /* Type */
-  --white:      #F5F2EC;   /* warm white, not pure — easier to read at night */
-  --warm:       #EDE8DC;
-  --silver:     #A0A0A8;
-  --muted:      #72727A;
+  /* ---- The six from the palette, used as tints: large calm areas of colour
+          behind a figure or an illustration. None of them can carry text. */
+  --tint-lilac:  #F4E7FB;
+  --tint-blush:  #F2DDDC;
+  --tint-coral:  #F6BCBA;
+  --tint-orchid: #E3AADD;
+  --tint-violet: #C8A8E9;
+  --tint-peri:   #C3C7F4;
 
-  /* Accent */
+  /* ---- Writing. Deep violet-grey rather than black: pure black on a tinted
+          page looks like a photocopy, and this keeps the page one family. */
+  --ink:        #2A2440;   /* headings and figures      — 12.9:1 on --page */
+  --body:       #4A4360;   /* paragraphs                —  8.0:1 */
+  --muted:      #7C7490;   /* labels, captions, units   —  4.6:1 */
+  --faint:      #A79FB8;   /* placeholders only, never real content */
+
+  /* ---- Lines. Two weights is enough; more and the page starts to look
+          like a spreadsheet. */
+  --hairline:   #ECE4F4;
+  --line:       #DCD2E8;
+
+  /* ---- Gold stays. The logo is gold, the coin in the video is gold, and
+          the cards are gold — moving the brand to lilac would leave those
+          three stranded. So lilac carries the surfaces and gold carries the
+          money and the actions.
+
+          Two golds, because one cannot do both jobs: --gold is bright enough
+          to be a button you want to press, and far too pale to read as text
+          on white (2.2:1). --gold-ink is the same hue darkened until it can
+          be read (4.6:1), for figures and links. */
   --gold:       #C9A84C;
-  --gold2:      #E8C97A;
-  --gold-dim:   rgba(201,168,76,0.10);
-  --gold-line:  rgba(201,168,76,0.20);
+  --gold-lift:  #D9BC6B;   /* hover */
+  --gold-ink:   #8C6A1F;
+  --gold-tint:  #FBF3DD;   /* the wash behind a gold figure */
+  --gold-line:  rgba(201,168,76,0.30);
 
-  /* Meaning */
-  --green:      #2ECC71;
-  --red:        #E74C3C;
-  --blue:       #3498DB;
+  /* ---- The violet that the palette is built around, darkened until white
+          sits on it (6.4:1). Secondary buttons, links, selected states. */
+  --accent:      #6B4FA8;
+  --accent-lift: #5A4193;
+  --accent-tint: #EFE9F8;
 
-  --border:      rgba(255,255,255,0.055);
-  --border-gold: rgba(201,168,76,0.18);
+  /* ---- Meaning. The old green was #2ECC71, which is the green every crypto
+          dashboard uses and reads as neon on a light page; this one is a
+          green a bank would use. The red comes out of the coral in the
+          palette rather than being imported from somewhere else. */
+  --good:       #2F8F5B;
+  --good-tint:  #E7F4EC;
+  --bad:        #C2504B;
+  --bad-tint:   #FBEAE9;
+  --warn:       #B4761C;
+  --warn-tint:  #FBF0DF;
+  --info:       #5B6AD0;
+  --info-tint:  #EAECFA;
+
+  /* ---- Depth. Shadows do the work borders used to do on the dark theme:
+          tinted with the page's own violet, never neutral grey, or the
+          cards look like they were cut out of a different document. */
+  --lift-1: 0 1px 2px rgba(42,36,64,0.04), 0 1px 3px rgba(42,36,64,0.06);
+  --lift-2: 0 2px 4px rgba(42,36,64,0.04), 0 8px 20px rgba(42,36,64,0.07);
+  --lift-3: 0 8px 16px rgba(42,36,64,0.06), 0 24px 48px rgba(42,36,64,0.10);
+
+  --radius:    16px;
+  --radius-lg: 24px;
 }
 
 @theme inline {
-  --color-ink:        var(--ink);
-  --color-deep:       var(--deep);
-  --color-surface:    var(--surface);
-  --color-card:       var(--card);
-  --color-card2:      var(--card2);
-  --color-warmwhite:  var(--white);
-  --color-warm:       var(--warm);
-  --color-silver:     var(--silver);
-  --color-muted:      var(--muted);
-  --color-gold:       var(--gold);
-  --color-gold2:      var(--gold2);
-  --color-goldline:   var(--gold-line);
-  --color-hairline:   var(--border);
-  --color-good:       var(--green);
-  --color-bad:        var(--red);
-  --color-info:       var(--blue);
+  --color-page:      var(--page);
+  --color-card:      var(--card);
+  --color-raise:     var(--raise);
+  --color-sunken:    var(--sunken);
 
-  /* Cormorant for numbers and headings is what makes this read as a bank
-     rather than a crypto dashboard. Syne carries the interface, DM Mono the
-     labels. */
+  --color-tintlilac:  var(--tint-lilac);
+  --color-tintblush:  var(--tint-blush);
+  --color-tintcoral:  var(--tint-coral);
+  --color-tintorchid: var(--tint-orchid);
+  --color-tintviolet: var(--tint-violet);
+  --color-tintperi:   var(--tint-peri);
+
+  --color-ink:       var(--ink);
+  --color-body:      var(--body);
+  --color-muted:     var(--muted);
+  --color-faint:     var(--faint);
+
+  --color-hairline:  var(--hairline);
+  --color-line:      var(--line);
+
+  --color-gold:      var(--gold);
+  --color-goldlift:  var(--gold-lift);
+  --color-goldink:   var(--gold-ink);
+  --color-goldtint:  var(--gold-tint);
+  --color-goldline:  var(--gold-line);
+
+  --color-accent:    var(--accent);
+  --color-accenttint:var(--accent-tint);
+
+  --color-good:      var(--good);
+  --color-goodtint:  var(--good-tint);
+  --color-bad:       var(--bad);
+  --color-badtint:   var(--bad-tint);
+  --color-warn:      var(--warn);
+  --color-info:      var(--info);
+
+  /* The old names, kept pointing somewhere sensible so that anything the
+     sweep missed renders as a light page rather than a black hole. */
+  --color-deep:      var(--page);
+  --color-surface:   var(--card);
+  --color-card2:     var(--raise);
+  --color-warmwhite: var(--ink);
+  --color-warm:      var(--body);
+  --color-silver:    var(--body);
+  --color-gold2:     var(--gold-ink);
+
+  /* ---- Type.
+
+     Syne and DM Mono were the two things making this read as a terminal
+     rather than a bank — far more than the dark background was. Plus Jakarta
+     Sans is a working interface face: humanist, a real voice at 13px, and
+     the numerals line up.
+
+     font-mono is deliberately NOT a monospace any more. It was on 399
+     elements, almost all of them small uppercase labels, and that is the
+     single biggest source of the sci-fi feel. Repointing the token changes
+     all 399 at once. Where something genuinely needs fixed-width — a hash, a
+     ledger id, an address — use font-code, which is a real mono. */
+  --font-sans:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-code:    'IBM Plex Mono', ui-monospace, monospace;
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans:    'Syne', system-ui, sans-serif;
-  --font-mono:    'DM Mono', ui-monospace, monospace;
 }
 
 body {
-  background: var(--ink);
-  color: var(--white);
-  font-family: 'Syne', system-ui, sans-serif;
+  background: var(--page);
+  color: var(--body);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* A large monetary figure, set the way the design sets it: light serif, tight,
-   with the fraction stepped down so the eye lands on the whole number. */
+/* A large monetary figure. Sans, not serif, and heavy: on a light page the
+   thin Cormorant figure went weightless and the number stopped being the
+   loudest thing on the card, which on a money screen it has to be.
+   Tabular numerals so a column of balances lines up and a counting animation
+   does not make the layout twitch. */
 .figure {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
-.figure-frac { font-size: 0.62em; }
+.figure-frac { font-size: 0.62em; font-weight: 600; opacity: 0.55; }
 
-.hairline { border-color: var(--border); }
+.hairline { border-color: var(--hairline); }
+
+/* Cormorant is kept for the marketing headlines in the hero, where a serif
+   still does the work it was brought in to do. */
+.font-display { font-family: var(--font-display); }
+.font-code { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+
+/* The uppercase label, which is everywhere. On the dark theme it was mono
+   with wide tracking; the tracking is kept because it still reads as a label,
+   but in a humanist sans it reads as editorial rather than as a readout. */
+.label {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+::selection { background: var(--tint-violet); color: var(--ink); }
+
+/* The scrollbar was dark and stayed dark, which on a light page is the kind
+   of detail that makes everything else look unfinished. */
+* { scrollbar-color: var(--line) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; border: 3px solid var(--page); }
+::-webkit-scrollbar-thumb:hover { background: var(--faint); }

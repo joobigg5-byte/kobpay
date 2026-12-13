@@ -90,7 +90,7 @@ export default function AppMenu() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Open menu"
-        className="text-[#A0A0A8] hover:text-[#C9A84C] transition-colors p-2.5 lg:p-3 bg-[#16161C] rounded-xl border border-[#26262E] shrink-0"
+        className="text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors p-2.5 lg:p-3 bg-[var(--card)] rounded-xl border border-[var(--hairline)] shrink-0"
       >
         <Menu size={18} />
       </button>
@@ -100,19 +100,19 @@ export default function AppMenu() {
           <button
             aria-label="Close menu"
             onClick={close}
-            className="absolute inset-0 bg-[#07070A]/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-[var(--page)]/80 backdrop-blur-sm"
           />
-          <nav className="relative w-[82vw] max-w-[280px] h-full bg-[#16161C] border-r border-[#26262E] overflow-y-auto [&::-webkit-scrollbar]:hidden">
-            <div className="p-4 border-b border-[#26262E] flex items-center justify-between sticky top-0 bg-[#16161C] z-10">
+          <nav className="relative w-[82vw] max-w-[280px] h-full bg-[var(--card)] border-r border-[var(--hairline)] overflow-y-auto [&::-webkit-scrollbar]:hidden">
+            <div className="p-4 border-b border-[var(--hairline)] flex items-center justify-between sticky top-0 bg-[var(--card)] z-10">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#C9A84C] to-[#F59E0B] flex items-center justify-center shrink-0">
-                  <span className="font-black text-[#07070A]">K</span>
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--gold)] to-[var(--warn)] flex items-center justify-center shrink-0">
+                  <span className="font-black text-[color:var(--ink)]">K</span>
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="font-black text-[12px] tracking-widest uppercase leading-none whitespace-nowrap">
                     KobPay
                   </span>
-                  <span className="text-[12px] text-[#C9A84C] leading-none mt-1">
+                  <span className="text-[12px] text-[color:var(--gold-ink)] leading-none mt-1">
                     Money that holds its value
                   </span>
                 </div>
@@ -120,7 +120,7 @@ export default function AppMenu() {
               <button
                 onClick={close}
                 aria-label="Close menu"
-                className="text-[#A0A0A8] hover:text-white p-1.5 bg-[#26262E] rounded-lg shrink-0"
+                className="text-[color:var(--body)] hover:text-[color:var(--ink)] p-1.5 bg-[var(--raise)] rounded-lg shrink-0"
               >
                 <X size={16} />
               </button>
@@ -130,7 +130,7 @@ export default function AppMenu() {
                 other eighteen pages there was no way to change it. It
                 belongs with the navigation, which is on all of them. */}
             <div className="px-3 pt-3">
-              <p className="text-[8px] font-mono text-[#72727A] uppercase tracking-[0.25em] px-3 pb-1.5">
+              <p className="text-[8px] font-mono text-[color:var(--muted)] uppercase tracking-[0.25em] px-3 pb-1.5">
                 Language
               </p>
               <div className="flex flex-wrap gap-1 px-1">
@@ -144,8 +144,8 @@ export default function AppMenu() {
                     }}
                     className={`px-2.5 py-1.5 rounded-lg text-[11px] transition-colors ${
                       lang === code
-                        ? "bg-[#C9A84C]/15 text-[#C9A84C] border border-[#C9A84C]/30"
-                        : "text-[#A0A0A8] hover:text-white bg-[#26262E] border border-transparent"
+                        ? "bg-[var(--gold)]/15 text-[color:var(--gold-ink)] border border-[var(--gold)]/30"
+                        : "text-[color:var(--body)] hover:text-[color:var(--ink)] bg-[var(--raise)] border border-transparent"
                     }`}
                   >
                     {LANGUAGE_NAMES[code]}
@@ -158,7 +158,7 @@ export default function AppMenu() {
               <Row item={NAV_HOME} lang={lang} active={pathname === "/"} onClick={close} />
               {groups.map((g) => (
                 <div key={g.group}>
-                  <p className="text-[8px] font-mono text-[#72727A] uppercase tracking-[0.25em] px-3 pt-4 pb-1.5">
+                  <p className="text-[8px] font-mono text-[color:var(--muted)] uppercase tracking-[0.25em] px-3 pt-4 pb-1.5">
                     {g.group}
                   </p>
                   {g.items.map((it) => (
@@ -196,8 +196,8 @@ function Row({
       onClick={onClick}
       className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-[11px] font-mono uppercase tracking-[0.12em] transition-colors ${
         active
-          ? "bg-[#C9A84C]/10 text-[#C9A84C] border border-[#C9A84C]/30"
-          : "text-[#A0A0A8] hover:text-white hover:bg-[#26262E] border border-transparent"
+          ? "bg-[var(--gold)]/10 text-[color:var(--gold-ink)] border border-[var(--gold)]/30"
+          : "text-[color:var(--body)] hover:text-[color:var(--ink)] hover:bg-[var(--raise)] border border-transparent"
       }`}
     >
       <span className="shrink-0"><Icon size={16} /></span>

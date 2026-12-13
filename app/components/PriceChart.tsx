@@ -32,18 +32,18 @@ export default function PriceChart({
   ids: string[];
 }) {
   return (
-    <div className="bg-[#16161C] border border-[#26262E] rounded-2xl p-5 mb-5">
-      <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] mb-4">
+    <div className="bg-[var(--card)] border border-[var(--hairline)] rounded-2xl p-5 mb-5">
+      <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] mb-4">
         Unit price, last 90 days
       </p>
       <div className="h-[180px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={series}>
-            <XAxis dataKey="day" tick={{ fill: "#72727A", fontSize: 10 }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fill: "#72727A", fontSize: 10 }} tickLine={false} axisLine={false} width={44} />
+            <XAxis dataKey="day" tick={{ fill: "var(--muted)", fontSize: 10 }} tickLine={false} axisLine={false} />
+            <YAxis tick={{ fill: "var(--muted)", fontSize: 10 }} tickLine={false} axisLine={false} width={44} />
             <Tooltip
-              contentStyle={{ background: "#16161C", border: "1px solid #26262E", borderRadius: 12, fontSize: 12 }}
-              labelStyle={{ color: "#A0A0A8" }}
+              contentStyle={{ background: "var(--card)", border: "1px solid #26262E", borderRadius: 12, fontSize: 12 }}
+              labelStyle={{ color: "var(--body)" }}
             />
             {ids.map((id, i) => (
               <Line key={id} type="monotone" dataKey={id} dot={false} strokeWidth={2}

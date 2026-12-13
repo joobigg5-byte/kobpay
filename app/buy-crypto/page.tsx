@@ -265,24 +265,24 @@ export default function BuyCryptoPage() {
     balance < quote.you_pay_kpc + quote.fee_kpc;
 
   return (
-    <div className="min-h-[100dvh] bg-[#07070A] text-white flex flex-col items-center justify-center p-5 lg:p-8 font-sans relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-[#C9A84C]/5 via-transparent to-[#2ECC71]/5 rounded-full blur-[100px] pointer-events-none" />
+    <div className="min-h-[100dvh] bg-[var(--page)] text-[color:var(--ink)] flex flex-col items-center justify-center p-5 lg:p-8 font-sans relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-[var(--gold)]/5 via-transparent to-[var(--good)]/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="bg-[#16161C]/80 backdrop-blur-xl border border-[#26262E] p-8 lg:p-10 rounded-[2rem] shadow-[0_0_80px_rgba(0,0,0,0.8)] max-w-lg w-full relative z-10">
+      <div className="bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--hairline)] p-8 lg:p-10 rounded-[2rem] shadow-[0_0_80px_rgba(0,0,0,0.8)] max-w-lg w-full relative z-10">
         <div className="flex justify-between items-center mb-8">
           <Link
             href="/"
-            className="text-[#A0A0A8] hover:text-[#C9A84C] transition-colors p-2 bg-[#26262E] rounded-lg border border-[#33333C]"
+            className="text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors p-2 bg-[var(--raise)] rounded-lg border border-[var(--line)]"
           >
             <ArrowLeft size={20} />
           </Link>
           <AppMenu />
         </div>
 
-        <h1 className="font-display text-4xl font-light tracking-tight mb-2 text-white">
+        <h1 className="font-display text-4xl font-light tracking-tight mb-2 text-[color:var(--ink)]">
           {mode === "buy" ? "Buy Crypto" : "Sell Crypto"}
         </h1>
-        <p className="text-[13px] text-[#A0A0A8] mb-5">
+        <p className="text-[13px] text-[color:var(--body)] mb-5">
           {mode === "buy"
             ? "Paid for with your KPC balance, sent to an address you own."
             : "Send coin to the address we give you and your KPC balance goes up."}
@@ -291,7 +291,7 @@ export default function BuyCryptoPage() {
         {/* Buy and sell on one screen rather than two pages. They share the
             asset list, the price and the spread, and two screens holding
             copies of those is how they end up disagreeing. */}
-        <div className="flex gap-1 p-1 bg-[#07070A] border border-[#26262E] rounded-xl mb-6">
+        <div className="flex gap-1 p-1 bg-[var(--page)] border border-[var(--hairline)] rounded-xl mb-6">
           {(["buy", "sell"] as const).map((m) => (
             <button
               key={m}
@@ -299,8 +299,8 @@ export default function BuyCryptoPage() {
               onClick={() => setMode(m)}
               className={`flex-1 py-2.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.15em] transition-colors ${
                 mode === m
-                  ? "bg-[#C9A84C] text-[#07070A] font-black"
-                  : "text-[#A0A0A8] hover:text-white"
+                  ? "bg-[var(--gold)] text-[color:var(--ink)] font-black"
+                  : "text-[color:var(--body)] hover:text-[color:var(--ink)]"
               }`}
             >
               {m === "buy" ? "Buy" : "Sell"}
@@ -309,21 +309,21 @@ export default function BuyCryptoPage() {
         </div>
 
         {userId && balance !== null && (
-          <div className="bg-[#07070A] border border-[#26262E] p-4 rounded-xl flex justify-between items-center mb-6">
-            <span className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+          <div className="bg-[var(--page)] border border-[var(--hairline)] p-4 rounded-xl flex justify-between items-center mb-6">
+            <span className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
               Available
             </span>
-            <span className="text-lg font-black font-mono text-[#C9A84C]">
+            <span className="text-lg font-black font-mono text-[color:var(--gold-ink)]">
               {balance.toLocaleString()} KPC
             </span>
           </div>
         )}
 
         {!userId ? (
-          <div className="bg-[#16161C] border border-[#26262E] p-7 rounded-2xl text-center">
-            <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+          <div className="bg-[var(--card)] border border-[var(--hairline)] p-7 rounded-2xl text-center">
+            <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
               Please{" "}
-              <Link href="/auth" className="text-[#C9A84C] underline">
+              <Link href="/auth" className="text-[color:var(--gold-ink)] underline">
                 sign in
               </Link>{" "}
               to {mode === "buy" ? "buy" : "sell"} crypto.
@@ -332,9 +332,9 @@ export default function BuyCryptoPage() {
         ) : loaded && catalogue.length === 0 ? (
           /* No coins are on sale. Saying so is better than a dropdown of
              things that cannot be bought. */
-          <div className="bg-[#C9A84C]/10 border border-[#C9A84C]/30 p-5 rounded-xl flex items-start gap-3">
-            <AlertCircle className="text-[#C9A84C] shrink-0 mt-0.5" size={16} />
-            <p className="text-[12px] text-[#C9A84C] leading-relaxed">
+          <div className="bg-[var(--gold)]/10 border border-[var(--gold)]/30 p-5 rounded-xl flex items-start gap-3">
+            <AlertCircle className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" size={16} />
+            <p className="text-[12px] text-[color:var(--gold-ink)] leading-relaxed">
               {mode === "buy" ? "Buying" : "Selling"} crypto isn&apos;t open yet.
               Your KPC is unaffected — you can
               still send it, spend it and cash out.
@@ -346,7 +346,7 @@ export default function BuyCryptoPage() {
           <div className="space-y-5">
             {/* The address first: the one mistake here that cannot be undone. */}
             <div className="space-y-2">
-              <label className="text-[13px] text-[#A0A0A8] ml-1">
+              <label className="text-[13px] text-[color:var(--body)] ml-1">
                 {row?.address_label ?? "Wallet address"}
               </label>
               <div className="relative">
@@ -357,29 +357,29 @@ export default function BuyCryptoPage() {
                   spellCheck={false}
                   autoCapitalize="none"
                   autoCorrect="off"
-                  className="w-full bg-[#07070A] border border-[#33333C] rounded-xl pl-4 pr-14 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C] transition-colors placeholder:text-[#33333C]"
+                  className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl pl-4 pr-14 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)] transition-colors placeholder:text-[color:var(--muted)]"
                 />
                 <button
                   type="button"
                   onClick={paste}
                   title="Paste"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-[#A0A0A8] hover:text-[#C9A84C] transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors"
                 >
                   <Clipboard size={16} />
                 </button>
               </div>
-              <p className="text-[11px] text-[#72727A] ml-1 leading-relaxed">
+              <p className="text-[11px] text-[color:var(--muted)] ml-1 leading-relaxed">
                 Check it character by character. A payment to the wrong address
                 cannot be recovered by anyone.
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="text-[13px] text-[#A0A0A8] ml-1">Cryptocurrency</label>
+              <label className="text-[13px] text-[color:var(--body)] ml-1">Cryptocurrency</label>
               <select
                 value={asset}
                 onChange={(e) => setAsset(e.target.value)}
-                className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C]"
+                className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)]"
               >
                 {assets.map((a) => (
                   <option key={a.symbol} value={a.symbol}>
@@ -392,11 +392,11 @@ export default function BuyCryptoPage() {
             {/* Separate from the coin on purpose. The same coin on the wrong
                 network is the most expensive mistake available here. */}
             <div className="space-y-2">
-              <label className="text-[13px] text-[#A0A0A8] ml-1">Network</label>
+              <label className="text-[13px] text-[color:var(--body)] ml-1">Network</label>
               <select
                 value={network}
                 onChange={(e) => setNetwork(e.target.value)}
-                className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C]"
+                className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)]"
               >
                 {networks.map((n) => (
                   <option key={n.network_code} value={n.network_code}>
@@ -405,7 +405,7 @@ export default function BuyCryptoPage() {
                 ))}
               </select>
               {row?.confirmations ? (
-                <p className="text-[11px] text-[#72727A] ml-1">
+                <p className="text-[11px] text-[color:var(--muted)] ml-1">
                   Arrives after {row.confirmations} confirmation
                   {row.confirmations === 1 ? "" : "s"}.
                 </p>
@@ -413,7 +413,7 @@ export default function BuyCryptoPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[13px] text-[#A0A0A8] ml-1">Amount</label>
+              <label className="text-[13px] text-[color:var(--body)] ml-1">Amount</label>
               <div className="relative">
                 <input
                   type="number"
@@ -422,14 +422,14 @@ export default function BuyCryptoPage() {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0.00"
-                  className="w-full bg-[#07070A] border border-[#33333C] rounded-xl pl-4 pr-16 py-4 text-xl font-black font-mono text-white outline-none focus:border-[#C9A84C] placeholder:text-[#33333C]"
+                  className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl pl-4 pr-16 py-4 text-xl font-black font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)] placeholder:text-[color:var(--muted)]"
                 />
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[#C9A84C] tracking-widest">
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[color:var(--gold-ink)] tracking-widest">
                   KPC
                 </div>
               </div>
               {row?.min_kpc ? (
-                <p className="text-[11px] text-[#72727A] ml-1">
+                <p className="text-[11px] text-[color:var(--muted)] ml-1">
                   Smallest order {Number(row.min_kpc).toLocaleString()} KPC.
                   1 KPC = US$1.
                 </p>
@@ -439,35 +439,35 @@ export default function BuyCryptoPage() {
             {/* Everything below here is the quote. No number on this page is
                 written into it. */}
             {quoting && (
-              <div className="flex items-center gap-2 text-[11px] font-mono text-[#72727A] uppercase tracking-widest">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-[color:var(--muted)] uppercase tracking-widest">
                 <Loader2 size={12} className="animate-spin" /> Pricing…
               </div>
             )}
 
             {quoteError && !quoting && (
-              <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl flex items-start gap-3 text-[#E74C3C]">
+              <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--bad)]">
                 <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 <span className="text-[12px] leading-relaxed">{quoteError}</span>
               </div>
             )}
 
             {quote && !quoting && (
-              <div className="bg-[#07070A] border border-[#26262E] rounded-xl p-4 space-y-2.5">
+              <div className="bg-[var(--page)] border border-[var(--hairline)] rounded-xl p-4 space-y-2.5">
                 <Line label="Rate" value={`1 ${quote.asset} = $${Number(quote.usd_price).toLocaleString()}`} />
                 {quote.fee_kpc > 0 && (
                   <Line label="Fee" value={`${quote.fee_kpc} KPC`} />
                 )}
                 <Line label="You pay" value={`${quote.you_pay_kpc + quote.fee_kpc} KPC`} />
-                <div className="pt-2.5 border-t border-[#26262E] flex justify-between items-baseline">
-                  <span className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+                <div className="pt-2.5 border-t border-[var(--hairline)] flex justify-between items-baseline">
+                  <span className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
                     You receive
                   </span>
-                  <span className="text-lg font-black font-mono text-[#C9A84C]">
+                  <span className="text-lg font-black font-mono text-[color:var(--gold-ink)]">
                     {Number(quote.you_receive).toFixed(quote.decimals)} {quote.asset}
                   </span>
                 </div>
                 {secondsLeft !== null && (
-                  <p className="text-[11px] text-[#72727A] pt-1">
+                  <p className="text-[11px] text-[color:var(--muted)] pt-1">
                     {secondsLeft > 0
                       ? `This price holds for ${secondsLeft}s.`
                       : "This price has expired — change the amount to get a new one."}
@@ -477,7 +477,7 @@ export default function BuyCryptoPage() {
             )}
 
             {shortOfFunds && (
-              <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl text-[12px] text-[#E74C3C]">
+              <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl text-[12px] text-[color:var(--bad)]">
                 That is more than your available balance. Money from a recent
                 card top-up is held until it settles.
               </div>
@@ -488,7 +488,7 @@ export default function BuyCryptoPage() {
                 type="button"
                 disabled={!quote || !address || shortOfFunds || (secondsLeft ?? 1) <= 0}
                 onClick={() => setConfirming(true)}
-                className="w-full py-4 bg-[#C9A84C] disabled:bg-[#33333C] disabled:text-[#A0A0A8] text-[#07070A] hover:bg-[#F59E0B] transition-all rounded-xl font-mono text-xs uppercase font-black tracking-[0.2em]"
+                className="w-full py-4 bg-[var(--gold)] disabled:bg-[var(--sunken)] disabled:text-[color:var(--body)] text-[color:var(--ink)] hover:bg-[var(--warn)] transition-all rounded-xl font-mono text-xs uppercase font-black tracking-[0.2em]"
               >
                 Preview
               </button>
@@ -496,26 +496,26 @@ export default function BuyCryptoPage() {
               /* Preview is a separate step so the address and the coin
                  amount are read once more, together, before anything is
                  committed. */
-              <div className="space-y-3 bg-[#16161C] border border-[#C9A84C]/30 rounded-xl p-4">
-                <p className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+              <div className="space-y-3 bg-[var(--card)] border border-[var(--gold)]/30 rounded-xl p-4">
+                <p className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
                   Check this carefully
                 </p>
-                <p className="text-[13px] text-white leading-relaxed">
+                <p className="text-[13px] text-[color:var(--ink)] leading-relaxed">
                   Sending{" "}
-                  <span className="font-mono font-bold text-[#C9A84C]">
+                  <span className="font-mono font-bold text-[color:var(--gold-ink)]">
                     {quote && Number(quote.you_receive).toFixed(quote.decimals)}{" "}
                     {quote?.asset}
                   </span>{" "}
                   over {quote?.network_label} to:
                 </p>
-                <p className="text-[11px] font-mono text-[#A0A0A8] break-all bg-[#07070A] border border-[#26262E] rounded-lg p-3">
+                <p className="text-[11px] font-mono text-[color:var(--body)] break-all bg-[var(--page)] border border-[var(--hairline)] rounded-lg p-3">
                   {address}
                 </p>
                 <div className="flex gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setConfirming(false)}
-                    className="flex-1 py-3 border border-[#33333C] rounded-xl text-[10px] font-mono uppercase tracking-[0.15em] text-[#A0A0A8] hover:text-white"
+                    className="flex-1 py-3 border border-[var(--line)] rounded-xl text-[10px] font-mono uppercase tracking-[0.15em] text-[color:var(--body)] hover:text-[color:var(--ink)]"
                   >
                     Back
                   </button>
@@ -523,7 +523,7 @@ export default function BuyCryptoPage() {
                     type="button"
                     onClick={confirm}
                     disabled={submitting}
-                    className="flex-1 py-3 bg-[#C9A84C] disabled:bg-[#33333C] text-[#07070A] rounded-xl font-mono text-[10px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
+                    className="flex-1 py-3 bg-[var(--gold)] disabled:bg-[var(--sunken)] text-[color:var(--ink)] rounded-xl font-mono text-[10px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
                   >
                     {submitting && <Loader2 size={14} className="animate-spin" />}
                     Confirm
@@ -533,7 +533,7 @@ export default function BuyCryptoPage() {
             )}
 
             {done && (
-              <div className="bg-[#2ECC71]/10 border border-[#2ECC71]/30 p-4 rounded-xl flex items-start gap-3 text-[#2ECC71]">
+              <div className="bg-[var(--good)]/10 border border-[var(--good)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--good)]">
                 <CheckCircle2 size={18} className="shrink-0 mt-0.5" />
                 <span className="text-[12px] leading-relaxed">
                   Order placed for {done.coin} {done.asset}. The amount is held
@@ -543,13 +543,13 @@ export default function BuyCryptoPage() {
             )}
 
             {error && (
-              <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl flex items-start gap-3 text-[#E74C3C]">
+              <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--bad)]">
                 <AlertCircle size={18} className="shrink-0 mt-0.5" />
                 <span className="text-[12px] leading-relaxed">{error}</span>
               </div>
             )}
 
-            <p className="text-[11px] text-[#72727A] leading-relaxed flex items-start gap-2 pt-1">
+            <p className="text-[11px] text-[color:var(--muted)] leading-relaxed flex items-start gap-2 pt-1">
               <Wallet size={13} className="shrink-0 mt-0.5" />
               Paid from your KPC balance. Money from a card top-up has to settle
               before it can buy crypto, because a coin payment cannot be
@@ -696,9 +696,9 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
 
   if (catalogue.length === 0) {
     return (
-      <div className="bg-[#C9A84C]/10 border border-[#C9A84C]/30 p-5 rounded-xl flex items-start gap-3">
-        <AlertCircle className="text-[#C9A84C] shrink-0 mt-0.5" size={16} />
-        <p className="text-[12px] text-[#C9A84C] leading-relaxed">
+      <div className="bg-[var(--gold)]/10 border border-[var(--gold)]/30 p-5 rounded-xl flex items-start gap-3">
+        <AlertCircle className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" size={16} />
+        <p className="text-[12px] text-[color:var(--gold-ink)] leading-relaxed">
           Selling isn&apos;t open yet.
         </p>
       </div>
@@ -710,27 +710,27 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
   if (order) {
     return (
       <div className="space-y-5">
-        <div className="bg-[#07070A] border border-[#26262E] p-5 rounded-xl space-y-4">
-          <p className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+        <div className="bg-[var(--page)] border border-[var(--hairline)] p-5 rounded-xl space-y-4">
+          <p className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
             Send exactly
           </p>
-          <p className="text-2xl font-black font-mono text-white">
+          <p className="text-2xl font-black font-mono text-[color:var(--ink)]">
             {order.send_amount} {order.asset}
           </p>
 
           <div className="pt-2">
-            <p className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest mb-2">
+            <p className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest mb-2">
               To this {order.network} address
             </p>
             <div className="flex items-start gap-2">
-              <code className="flex-1 text-[12px] font-mono text-[#C9A84C] break-all leading-relaxed">
+              <code className="flex-1 text-[12px] font-mono text-[color:var(--gold-ink)] break-all leading-relaxed">
                 {order.send_to}
               </code>
               <button
                 type="button"
                 onClick={copy}
                 title="Copy"
-                className="shrink-0 p-2 text-[#A0A0A8] hover:text-[#C9A84C] transition-colors"
+                className="shrink-0 p-2 text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors"
               >
                 {copied ? <CheckCircle2 size={16} /> : <Clipboard size={16} />}
               </button>
@@ -739,13 +739,13 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
 
           {order.memo && (
             <div className="pt-2">
-              <p className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest mb-1">
+              <p className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest mb-1">
                 Memo — required
               </p>
-              <code className="text-[12px] font-mono text-[#C9A84C] break-all">
+              <code className="text-[12px] font-mono text-[color:var(--gold-ink)] break-all">
                 {order.memo}
               </code>
-              <p className="text-[11px] text-[#E74C3C] mt-1 leading-relaxed">
+              <p className="text-[11px] text-[color:var(--bad)] mt-1 leading-relaxed">
                 Sent without this memo, the deposit cannot be matched to you
                 and may not be recoverable.
               </p>
@@ -754,7 +754,7 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
         </div>
 
         {/* The warning that matters most, in the place it cannot be missed. */}
-        <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl flex items-start gap-3 text-[#E74C3C]">
+        <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--bad)]">
           <AlertCircle size={18} className="shrink-0 mt-0.5" />
           <span className="text-[12px] leading-relaxed">
             Send only {order.asset} on {order.network}. Any other coin, or the
@@ -763,12 +763,12 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
           </span>
         </div>
 
-        <div className="bg-[#16161C] border border-[#26262E] p-4 rounded-xl space-y-2">
+        <div className="bg-[var(--card)] border border-[var(--hairline)] p-4 rounded-xl space-y-2">
           <Line
             label="You should receive"
             value={`≈ ${order.you_receive_kpc.toLocaleString()} KPC`}
           />
-          <p className="text-[11px] text-[#72727A] leading-relaxed pt-1">
+          <p className="text-[11px] text-[color:var(--muted)] leading-relaxed pt-1">
             An estimate, not a promise. You are paid for the amount that
             actually arrives, at the rate when it lands if this quote has
             expired. Your balance updates once the network confirms it.
@@ -781,7 +781,7 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
             setOrder(null);
             setAmount("");
           }}
-          className="w-full py-3 bg-[#26262E] text-[#A0A0A8] rounded-xl font-mono text-[10px] uppercase tracking-[0.15em]"
+          className="w-full py-3 bg-[var(--raise)] text-[color:var(--body)] rounded-xl font-mono text-[10px] uppercase tracking-[0.15em]"
         >
           Sell something else
         </button>
@@ -793,11 +793,11 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
-          <label className="text-[13px] text-[#A0A0A8] ml-1">Coin</label>
+          <label className="text-[13px] text-[color:var(--body)] ml-1">Coin</label>
           <select
             value={asset}
             onChange={(e) => setAsset(e.target.value)}
-            className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C]"
+            className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)]"
           >
             {assets.map((a) => (
               <option key={a.symbol} value={a.symbol}>
@@ -807,11 +807,11 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
           </select>
         </div>
         <div className="space-y-2">
-          <label className="text-[13px] text-[#A0A0A8] ml-1">Network</label>
+          <label className="text-[13px] text-[color:var(--body)] ml-1">Network</label>
           <select
             value={network}
             onChange={(e) => setNetwork(e.target.value)}
-            className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C]"
+            className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)]"
           >
             {networks.map((n) => (
               <option key={n.network_code} value={n.network_code}>
@@ -823,7 +823,7 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
       </div>
 
       <div className="space-y-2">
-        <label className="text-[13px] text-[#A0A0A8] ml-1">
+        <label className="text-[13px] text-[color:var(--body)] ml-1">
           How much {asset || "coin"} are you selling?
         </label>
         <input
@@ -831,27 +831,27 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
           onChange={(e) => setAmount(e.target.value)}
           inputMode="decimal"
           placeholder={row ? `0.${"0".repeat(Math.min(6, row.decimals - 1))}1` : "0.01"}
-          className="w-full bg-[#07070A] border border-[#33333C] rounded-xl px-4 py-4 text-sm font-mono text-white outline-none focus:border-[#C9A84C] placeholder:text-[#33333C]"
+          className="w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-4 text-sm font-mono text-[color:var(--ink)] outline-none focus:border-[var(--gold)] placeholder:text-[color:var(--muted)]"
         />
       </div>
 
       {quoting && (
-        <p className="text-[12px] text-[#72727A] flex items-center gap-2">
+        <p className="text-[12px] text-[color:var(--muted)] flex items-center gap-2">
           <Loader2 size={13} className="animate-spin" /> Pricing…
         </p>
       )}
 
       {quoteError && (
-        <div className="bg-[#C9A84C]/10 border border-[#C9A84C]/30 p-4 rounded-xl flex items-start gap-3">
-          <AlertCircle className="text-[#C9A84C] shrink-0 mt-0.5" size={16} />
-          <span className="text-[12px] text-[#C9A84C] leading-relaxed">
+        <div className="bg-[var(--gold)]/10 border border-[var(--gold)]/30 p-4 rounded-xl flex items-start gap-3">
+          <AlertCircle className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" size={16} />
+          <span className="text-[12px] text-[color:var(--gold-ink)] leading-relaxed">
             {quoteError}
           </span>
         </div>
       )}
 
       {quote && !quoting && (
-        <div className="bg-[#16161C] border border-[#26262E] p-4 rounded-xl space-y-2">
+        <div className="bg-[var(--card)] border border-[var(--hairline)] p-4 rounded-xl space-y-2">
           <Line label="You send" value={`${quote.you_send} ${quote.asset}`} />
           <Line
             label="Rate"
@@ -860,20 +860,20 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
           {quote.fee_kpc > 0 && (
             <Line label="Fee" value={`${quote.fee_kpc} KPC`} />
           )}
-          <div className="pt-2 border-t border-[#26262E]">
+          <div className="pt-2 border-t border-[var(--hairline)]">
             <Line
               label="You receive"
               value={`≈ ${Number(quote.you_receive_kpc).toLocaleString()} KPC`}
             />
           </div>
-          <p className="text-[11px] text-[#72727A] leading-relaxed pt-1">
+          <p className="text-[11px] text-[color:var(--muted)] leading-relaxed pt-1">
             {quote.after_expiry}
           </p>
         </div>
       )}
 
       {error && (
-        <div className="bg-[#E74C3C]/10 border border-[#E74C3C]/30 p-4 rounded-xl flex items-start gap-3 text-[#E74C3C]">
+        <div className="bg-[var(--bad)]/10 border border-[var(--bad)]/30 p-4 rounded-xl flex items-start gap-3 text-[color:var(--bad)]">
           <AlertCircle size={18} className="shrink-0 mt-0.5" />
           <span className="text-[12px] leading-relaxed">{error}</span>
         </div>
@@ -883,13 +883,13 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
         type="button"
         onClick={start}
         disabled={!quote || quoting || submitting}
-        className="w-full py-4 bg-[#C9A84C] disabled:bg-[#33333C] disabled:text-[#72727A] text-[#07070A] rounded-xl font-mono text-[11px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
+        className="w-full py-4 bg-[var(--gold)] disabled:bg-[var(--sunken)] disabled:text-[color:var(--muted)] text-[color:var(--ink)] rounded-xl font-mono text-[11px] uppercase font-black tracking-[0.15em] flex items-center justify-center gap-2"
       >
         {submitting && <Loader2 size={14} className="animate-spin" />}
         Get the deposit address
       </button>
 
-      <p className="text-[11px] text-[#72727A] leading-relaxed flex items-start gap-2">
+      <p className="text-[11px] text-[color:var(--muted)] leading-relaxed flex items-start gap-2">
         <Wallet size={13} className="shrink-0 mt-0.5" />
         Nothing leaves your wallet here. You send the coin yourself, and your
         KPC balance goes up once the network confirms it.
@@ -901,10 +901,10 @@ function SellPanel({ catalogue }: { catalogue: CatalogueRow[] }) {
 function Line({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between items-baseline">
-      <span className="text-[10px] font-mono text-[#A0A0A8] uppercase tracking-widest">
+      <span className="text-[10px] font-mono text-[color:var(--body)] uppercase tracking-widest">
         {label}
       </span>
-      <span className="text-[13px] font-mono text-white">{value}</span>
+      <span className="text-[13px] font-mono text-[color:var(--ink)]">{value}</span>
     </div>
   );
 }

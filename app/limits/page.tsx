@@ -171,13 +171,13 @@ export default function LimitsPage() {
   const next = limits?.next_tier ?? null;
 
   return (
-    <div className="min-h-[100dvh] bg-[#07070A] text-white font-sans p-5 selection:bg-[#8A6D2F]/30">
+    <div className="min-h-[100dvh] bg-[var(--page)] text-white font-sans p-5 selection:bg-[var(--gold-ink)]/30">
       <Toaster position="top-center" />
       <div className="max-w-xl mx-auto">
         <div className="flex items-center gap-3 mb-6">
           <Link
             href="/wallet"
-            className="text-[#A0A0A8] hover:text-[#C9A84C] p-2 bg-[#26262E] rounded-lg border border-[#33333C]"
+            className="text-[color:var(--body)] hover:text-[color:var(--gold-ink)] p-2 bg-[var(--raise)] rounded-lg border border-[var(--line)]"
           >
             <ArrowLeft size={18} />
           </Link>
@@ -186,14 +186,14 @@ export default function LimitsPage() {
         </div>
 
         {checking ? (
-          <p className="text-[13px] text-[#72727A] py-20 text-center">
+          <p className="text-[13px] text-[color:var(--muted)] py-20 text-center">
             Loading...
           </p>
         ) : !signedIn ? (
           <Panel>
-            <p className="text-[13px] text-[#A0A0A8] text-center">
+            <p className="text-[13px] text-[color:var(--body)] text-center">
               Please{" "}
-              <Link href="/auth" className="text-[#C9A84C] underline">
+              <Link href="/auth" className="text-[color:var(--gold-ink)] underline">
                 sign in
               </Link>
               .
@@ -201,23 +201,23 @@ export default function LimitsPage() {
           </Panel>
         ) : !limits ? (
           <Panel>
-            <p className="text-[13px] text-[#A0A0A8] text-center">
+            <p className="text-[13px] text-[color:var(--body)] text-center">
               Could not load your limits.
             </p>
           </Panel>
         ) : (
           <>
-            <div className="bg-[#16161C] border border-[#26262E] rounded-2xl p-5 mb-5">
+            <div className="bg-[var(--card)] border border-[var(--hairline)] rounded-2xl p-5 mb-5">
               <div className="flex items-center justify-between mb-1">
-                <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em]">
+                <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em]">
                   Your account
                 </p>
-                <span className="text-[9px] font-mono text-[#72727A] uppercase tracking-[0.15em]">
+                <span className="text-[9px] font-mono text-[color:var(--muted)] uppercase tracking-[0.15em]">
                   {countryName(limits.jurisdiction) ?? ""}
                 </span>
               </div>
-              <p className="text-2xl font-black text-[#C9A84C]">{limits.tier_name}</p>
-              <p className="text-[13px] text-[#A0A0A8] mt-1 leading-relaxed">
+              <p className="text-2xl font-black text-[color:var(--gold-ink)]">{limits.tier_name}</p>
+              <p className="text-[13px] text-[color:var(--body)] mt-1 leading-relaxed">
                 {limits.requirements}
               </p>
             </div>
@@ -243,26 +243,26 @@ export default function LimitsPage() {
                 total={n(limits.max_balance)}
                 left={n(limits.balance_room)}
               />
-              <div className="pt-2 mt-1 border-t border-[#26262E]">
+              <div className="pt-2 mt-1 border-t border-[var(--hairline)]">
                 <KV k="Most in one payment" v={kpc(limits.single_txn)} />
               </div>
             </Panel>
 
             {limits.pending_review ? (
-              <div className="mt-5 bg-[#C9A84C]/5 border border-[#C9A84C]/30 rounded-2xl p-5 flex gap-3">
-                <Clock size={16} className="text-[#C9A84C] shrink-0 mt-0.5" />
+              <div className="mt-5 bg-[var(--gold)]/5 border border-[var(--gold)]/30 rounded-2xl p-5 flex gap-3">
+                <Clock size={16} className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-[11px] font-bold mb-1">We are checking your details</p>
-                  <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+                  <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
                     You will get a message when it is done. Your current limits still apply
                     until then.
                   </p>
                 </div>
               </div>
             ) : next ? (
-              <div className="mt-5 bg-[#16161C] border border-[#26262E] rounded-2xl p-5">
+              <div className="mt-5 bg-[var(--card)] border border-[var(--hairline)] rounded-2xl p-5">
                 <div className="flex items-center gap-2 mb-2">
-                  <ShieldCheck size={15} className="text-[#2ECC71]" />
+                  <ShieldCheck size={15} className="text-[color:var(--good)]" />
                   <p className="text-[11px] font-bold">Move up to {next.name}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 my-4">
@@ -273,14 +273,14 @@ export default function LimitsPage() {
                     label="in your wallet"
                   />
                 </div>
-                <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+                <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
                   {next.requirements}
                 </p>
 
                 {!form ? (
                   <button
                     onClick={() => setForm(true)}
-                    className="w-full mt-4 py-3.5 bg-[#C9A84C] hover:bg-[#B8963F] text-[#07070A] font-black font-mono text-[10px] uppercase tracking-[0.2em] rounded-xl"
+                    className="w-full mt-4 py-3.5 bg-[var(--gold)] hover:bg-[var(--gold-ink)] text-[color:var(--ink)] font-black font-mono text-[10px] uppercase tracking-[0.2em] rounded-xl"
                   >
                     {next.needs_business ? "Apply as a business" : "Verify my account"}
                   </button>
@@ -296,13 +296,13 @@ export default function LimitsPage() {
                     {next.needs_id && (
                       <>
                         <div>
-                          <label className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-2">
+                          <label className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-2">
                             Type of ID
                           </label>
                           <select
                             value={idType}
                             onChange={(e) => setIdType(e.target.value)}
-                            className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-3 text-sm font-mono text-white focus:border-[#C9A84C] outline-none appearance-none"
+                            className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-3 text-sm font-mono text-white focus:border-[var(--gold)] outline-none appearance-none"
                           >
                             {ID_TYPES.map(([v, l]) => (
                               <option key={v} value={v}>
@@ -316,7 +316,7 @@ export default function LimitsPage() {
                     )}
 
                     <div>
-                      <label className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-2">
+                      <label className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-2">
                         Date of birth
                       </label>
                       <input
@@ -324,9 +324,9 @@ export default function LimitsPage() {
                         value={dob}
                         max={new Date().toISOString().slice(0, 10)}
                         onChange={(e) => setDob(e.target.value)}
-                        className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-3 text-sm font-mono text-white focus:border-[#C9A84C] outline-none"
+                        className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-3 text-sm font-mono text-white focus:border-[var(--gold)] outline-none"
                       />
-                      <p className="text-[11px] text-[#72727A] leading-relaxed mt-1.5">
+                      <p className="text-[11px] text-[color:var(--muted)] leading-relaxed mt-1.5">
                         Saved once, so it is worth checking the year. Some
                         purchases are age restricted and this is what they
                         check.
@@ -349,28 +349,28 @@ export default function LimitsPage() {
                     <div className="grid grid-cols-2 gap-2 pt-1">
                       <button
                         onClick={() => setForm(false)}
-                        className="py-3 bg-[#26262E] border border-[#33333C] text-[#A0A0A8] rounded-lg text-[9px] font-mono uppercase tracking-[0.15em]"
+                        className="py-3 bg-[var(--raise)] border border-[var(--line)] text-[color:var(--body)] rounded-lg text-[9px] font-mono uppercase tracking-[0.15em]"
                       >
                         Cancel
                       </button>
                       <button
                         disabled={busy || !fullName.trim()}
                         onClick={submit}
-                        className="py-3 bg-[#C9A84C] hover:bg-[#B8963F] disabled:opacity-40 text-[#07070A] rounded-lg text-[9px] font-mono font-black uppercase tracking-[0.15em] flex items-center justify-center gap-1.5"
+                        className="py-3 bg-[var(--gold)] hover:bg-[var(--gold-ink)] disabled:opacity-40 text-[color:var(--ink)] rounded-lg text-[9px] font-mono font-black uppercase tracking-[0.15em] flex items-center justify-center gap-1.5"
                       >
                         {busy && <Loader2 size={11} className="animate-spin" />}
                         Send
                       </button>
                     </div>
 
-                    <p className="text-[12px] text-[#72727A] leading-relaxed pt-1">
+                    <p className="text-[12px] text-[color:var(--muted)] leading-relaxed pt-1">
                       We record your ID number, not a copy of the document.
                     </p>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="mt-5 flex items-center justify-center gap-2 py-6 text-[10px] font-mono uppercase tracking-[0.15em] text-[#2ECC71]">
+              <div className="mt-5 flex items-center justify-center gap-2 py-6 text-[10px] font-mono uppercase tracking-[0.15em] text-[color:var(--good)]">
                 <Check size={14} /> You are on the highest tier
               </div>
             )}
@@ -403,22 +403,22 @@ function Bar({
   return (
     <div className="mb-3 last:mb-1">
       <div className="flex justify-between items-baseline mb-1.5">
-        <span className="text-[13px] text-[#A0A0A8]">
+        <span className="text-[13px] text-[color:var(--body)]">
           {label}
         </span>
         <span
-          className={`text-[10px] font-mono font-bold ${tight ? "text-[#E74C3C]" : "text-white"}`}
+          className={`text-[10px] font-mono font-bold ${tight ? "text-[color:var(--bad)]" : "text-[color:var(--ink)]"}`}
         >
           {kpc(left)} left
         </span>
       </div>
-      <div className="h-1.5 bg-[#07070A] rounded-full overflow-hidden">
+      <div className="h-1.5 bg-[var(--page)] rounded-full overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all ${tight ? "bg-[#E74C3C]" : "bg-[#C9A84C]"}`}
+          className={`h-full rounded-full transition-all ${tight ? "bg-[var(--bad)]" : "bg-[var(--gold)]"}`}
           style={{ width: `${pct}%` }}
         />
       </div>
-      <p className="text-[9px] font-mono text-[#72727A] uppercase tracking-[0.1em] mt-1">
+      <p className="text-[9px] font-mono text-[color:var(--muted)] uppercase tracking-[0.1em] mt-1">
         {kpc(used)} of {kpc(total)}
       </p>
     </div>
@@ -427,12 +427,12 @@ function Bar({
 
 function Step({ from, to, label }: { from: string; to: string; label: string }) {
   return (
-    <div className="bg-[#07070A] border border-[#26262E] rounded-xl p-3">
-      <p className="text-[9px] font-mono text-[#72727A] uppercase tracking-[0.15em] line-through">
+    <div className="bg-[var(--page)] border border-[var(--hairline)] rounded-xl p-3">
+      <p className="text-[9px] font-mono text-[color:var(--muted)] uppercase tracking-[0.15em] line-through">
         {from}
       </p>
-      <p className="text-sm font-black text-[#2ECC71]">{to}</p>
-      <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.12em]">{label}</p>
+      <p className="text-sm font-black text-[color:var(--good)]">{to}</p>
+      <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.12em]">{label}</p>
     </div>
   );
 }
@@ -452,7 +452,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-2">
+      <label className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-2">
         {label}
       </label>
       <input
@@ -460,7 +460,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoFocus={autoFocus}
-        className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-3 text-sm text-white placeholder-[#72727A] focus:border-[#C9A84C] outline-none"
+        className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-3 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--gold)] outline-none"
       />
     </div>
   );
@@ -469,17 +469,17 @@ function Field({
 function KV({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex justify-between items-baseline">
-      <span className="text-[13px] text-[#A0A0A8]">{k}</span>
-      <span className="text-xs font-mono font-bold text-white">{v}</span>
+      <span className="text-[13px] text-[color:var(--body)]">{k}</span>
+      <span className="text-xs font-mono font-bold text-[color:var(--ink)]">{v}</span>
     </div>
   );
 }
 
 function Panel({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
-    <div className="bg-[#16161C] border border-[#26262E] rounded-2xl p-5">
+    <div className="bg-[var(--card)] border border-[var(--hairline)] rounded-2xl p-5">
       {title && (
-        <p className="text-[9px] font-mono text-[#C9A84C] uppercase tracking-[0.2em] mb-4">
+        <p className="text-[9px] font-mono text-[color:var(--gold-ink)] uppercase tracking-[0.2em] mb-4">
           {title}
         </p>
       )}

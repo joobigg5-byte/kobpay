@@ -97,15 +97,15 @@ export default function ActivityPage() {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-[#07070A] text-white font-sans selection:bg-[#8A6D2F]/30 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[var(--page)] text-white font-sans selection:bg-[var(--gold-ink)]/30 relative overflow-hidden">
       <Toaster position="top-center" reverseOrder={false} />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-gradient-to-br from-[#C9A84C]/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-gradient-to-br from-[var(--gold)]/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 max-w-3xl mx-auto px-5 py-8 sm:px-8">
         <div className="flex justify-between items-start mb-8">
           <Link
             href="/wallet"
-            className="text-[#A0A0A8] hover:text-[#C9A84C] transition-colors p-2 bg-[#26262E] rounded-lg border border-[#33333C]"
+            className="text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors p-2 bg-[var(--raise)] rounded-lg border border-[var(--line)]"
           >
             <ArrowLeft size={20} />
           </Link>
@@ -113,17 +113,17 @@ export default function ActivityPage() {
         </div>
 
         <h1 className="font-display text-4xl font-light tracking-tight mb-1">Activity</h1>
-        <p className="text-[13px] text-[#A0A0A8] mb-8">
+        <p className="text-[13px] text-[color:var(--body)] mb-8">
           Every movement, and a way to challenge any of them
         </p>
 
         {checkingSession ? (
-          <p className="text-[13px] text-[#72727A] py-10 text-center">
+          <p className="text-[13px] text-[color:var(--muted)] py-10 text-center">
             Loading...
           </p>
         ) : !userId ? (
-          <div className="bg-[#16161C] border border-[#26262E] p-6 rounded-xl">
-            <p className="text-xs font-mono text-[#A0A0A8] leading-relaxed uppercase">
+          <div className="bg-[var(--card)] border border-[var(--hairline)] p-6 rounded-xl">
+            <p className="text-xs font-mono text-[color:var(--body)] leading-relaxed uppercase">
               Please{" "}
               <Link href="/auth" className="underline">
                 sign in
@@ -132,13 +132,13 @@ export default function ActivityPage() {
             </p>
           </div>
         ) : loading ? (
-          <p className="text-[13px] text-[#72727A] py-10 text-center">
+          <p className="text-[13px] text-[color:var(--muted)] py-10 text-center">
             Loading...
           </p>
         ) : txns.length === 0 ? (
-          <div className="bg-[#16161C]/80 border border-[#26262E] rounded-2xl p-8 text-center">
-            <Receipt size={28} className="text-[#33333C] mx-auto mb-3" />
-            <p className="text-xs font-mono text-[#A0A0A8] uppercase tracking-widest">
+          <div className="bg-[var(--card)]/80 border border-[var(--hairline)] rounded-2xl p-8 text-center">
+            <Receipt size={28} className="text-[color:var(--muted)] mx-auto mb-3" />
+            <p className="text-xs font-mono text-[color:var(--body)] uppercase tracking-widest">
               Nothing yet
             </p>
           </div>
@@ -146,10 +146,10 @@ export default function ActivityPage() {
           <div className="space-y-6">
             {days.map((day) => (
               <div key={day.label}>
-                <p className="text-[9px] font-mono text-[#72727A] uppercase tracking-[0.2em] mb-2 px-1">
+                <p className="text-[9px] font-mono text-[color:var(--muted)] uppercase tracking-[0.2em] mb-2 px-1">
                   {day.label}
                 </p>
-                <div className="bg-[#16161C]/80 backdrop-blur-xl border border-[#26262E] rounded-2xl overflow-hidden">
+                <div className="bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--hairline)] rounded-2xl overflow-hidden">
                   {day.items.map((t, i) => (
                     <Row
                       key={t.id}
@@ -167,7 +167,7 @@ export default function ActivityPage() {
         )}
 
         {txns.length > 0 && (
-          <p className="text-[12px] text-[#72727A] text-center mt-10 leading-relaxed">
+          <p className="text-[12px] text-[color:var(--muted)] text-center mt-10 leading-relaxed">
             1 KPC = $1.00 · showing the last {txns.length}
           </p>
         )}
@@ -206,14 +206,14 @@ function Row({
   const live = t.dispute_status === "open" || t.dispute_status === "answered";
 
   return (
-    <div className={first ? "" : "border-t border-[#26262E]"}>
+    <div className={first ? "" : "border-t border-[var(--hairline)]"}>
       <button
         onClick={onToggle}
-        className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-[#07070A]/50 transition-colors text-left"
+        className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-[var(--page)]/50 transition-colors text-left"
       >
         <span
           className={`shrink-0 p-2 rounded-lg ${
-            inbound ? "bg-[#2ECC71]/10 text-[#2ECC71]" : "bg-[#26262E] text-[#A0A0A8]"
+            inbound ? "bg-[var(--good)]/10 text-[color:var(--good)]" : "bg-[var(--raise)] text-[color:var(--body)]"
           }`}
         >
           {inbound ? <ArrowDownLeft size={14} /> : <ArrowUpRight size={14} />}
@@ -223,7 +223,7 @@ function Row({
           <span className="block text-sm font-bold truncate">
             {t.counterparty ?? t.what}
           </span>
-          <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] truncate">
+          <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] truncate">
             {t.what}
             {t.memo ? ` · ${t.memo}` : ""}
           </span>
@@ -232,13 +232,13 @@ function Row({
         <span className="shrink-0 text-right">
           <span
             className={`block text-sm font-black ${
-              inbound ? "text-[#2ECC71]" : "text-white"
+              inbound ? "text-[color:var(--good)]" : "text-[color:var(--ink)]"
             }`}
           >
             {inbound ? "+" : ""}
             {amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
           </span>
-          <span className="block text-[8px] font-mono text-[#72727A] uppercase tracking-[0.15em]">
+          <span className="block text-[8px] font-mono text-[color:var(--muted)] uppercase tracking-[0.15em]">
             {new Date(t.created_at).toLocaleTimeString(undefined, {
               hour: "2-digit",
               minute: "2-digit",
@@ -248,7 +248,7 @@ function Row({
 
         <ChevronDown
           size={14}
-          className={`shrink-0 text-[#72727A] transition-transform ${open ? "rotate-180" : ""}`}
+          className={`shrink-0 text-[color:var(--muted)] transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -263,18 +263,18 @@ function Row({
             <div
               className={`flex gap-2 rounded-lg p-3 border ${
                 live
-                  ? "bg-[#C9A84C]/10 border-[#C9A84C]/30"
-                  : "bg-[#26262E] border-[#33333C]"
+                  ? "bg-[var(--gold)]/10 border-[var(--gold)]/30"
+                  : "bg-[var(--raise)] border-[var(--line)]"
               }`}
             >
               {live ? (
-                <Clock size={14} className="text-[#C9A84C] shrink-0 mt-0.5" />
+                <Clock size={14} className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" />
               ) : (
-                <Check size={14} className="text-[#A0A0A8] shrink-0 mt-0.5" />
+                <Check size={14} className="text-[color:var(--body)] shrink-0 mt-0.5" />
               )}
               <p
                 className={`text-[10px] font-mono leading-relaxed uppercase ${
-                  live ? "text-[#C9A84C]" : "text-[#A0A0A8]"
+                  live ? "text-[color:var(--gold-ink)]" : "text-[color:var(--body)]"
                 }`}
               >
                 {t.dispute_reference} —{" "}
@@ -292,7 +292,7 @@ function Row({
           {t.can_dispute && (
             <button
               onClick={onDispute}
-              className="w-full flex items-center justify-center gap-2 bg-[#26262E] hover:bg-[#E74C3C]/20 text-[#A0A0A8] hover:text-[#E74C3C] border border-[#33333C] hover:border-[#E74C3C]/50 font-black uppercase tracking-widest text-[10px] py-3 rounded-xl transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-[var(--raise)] hover:bg-[var(--bad)]/20 text-[color:var(--body)] hover:text-[color:var(--bad)] border border-[var(--line)] hover:border-[var(--bad)]/50 font-black uppercase tracking-widest text-[10px] py-3 rounded-xl transition-colors"
             >
               <ShieldAlert size={12} /> Something wrong with this?
             </button>
@@ -305,11 +305,11 @@ function Row({
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-[#07070A] border border-[#26262E] rounded-lg p-2.5">
-      <span className="block text-[8px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] mb-0.5">
+    <div className="bg-[var(--page)] border border-[var(--hairline)] rounded-lg p-2.5">
+      <span className="block text-[8px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] mb-0.5">
         {label}
       </span>
-      <span className="text-xs font-black text-white">{value}</span>
+      <span className="text-xs font-black text-[color:var(--ink)]">{value}</span>
     </div>
   );
 }
@@ -345,20 +345,20 @@ function DisputeSheet({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-5">
-      <div className="w-full sm:max-w-md bg-[#16161C] border border-[#26262E] rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="w-full sm:max-w-md bg-[var(--card)] border border-[var(--hairline)] rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-start">
           <div>
             <h3 className="font-bold text-sm">
               Challenge this
             </h3>
-            <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] mt-1">
+            <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] mt-1">
               {t.what} · {num(t.amount).toLocaleString()} KPC
               {t.counterparty ? ` · ${t.counterparty}` : ""}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#A0A0A8] hover:text-white p-1"
+            className="text-[color:var(--body)] hover:text-[color:var(--ink)] p-1"
             aria-label="Close"
           >
             <X size={18} />
@@ -367,8 +367,8 @@ function DisputeSheet({
 
         {/* Said before they commit, because it is the reason to use this rather
             than complaining somewhere public. */}
-        <div className="bg-[#2ECC71]/10 border border-[#2ECC71]/30 rounded-lg p-3">
-          <p className="text-[13px] text-[#2ECC71] leading-relaxed">
+        <div className="bg-[var(--good)]/10 border border-[var(--good)]/30 rounded-lg p-3">
+          <p className="text-[13px] text-[color:var(--good)] leading-relaxed">
             The {num(t.amount).toLocaleString()} KPC is held as soon as you
             open this — neither side can spend it.
             <br />
@@ -377,7 +377,7 @@ function DisputeSheet({
         </div>
 
         <div>
-          <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-1.5">
+          <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-1.5">
             What went wrong
           </span>
           <div className="space-y-1.5">
@@ -387,8 +387,8 @@ function DisputeSheet({
                 onClick={() => setReason(r.value)}
                 className={`w-full text-left px-3 py-2.5 rounded-lg border text-xs transition-colors ${
                   reason === r.value
-                    ? "border-[#E74C3C] bg-[#E74C3C]/10 text-white"
-                    : "border-[#26262E] bg-[#07070A] text-[#A0A0A8] hover:border-[#33333C]"
+                    ? "border-[var(--bad)] bg-[var(--bad)]/10 text-white"
+                    : "border-[var(--hairline)] bg-[var(--page)] text-[color:var(--body)] hover:border-[var(--line)]"
                 }`}
               >
                 {r.label}
@@ -398,7 +398,7 @@ function DisputeSheet({
         </div>
 
         <div>
-          <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-1.5">
+          <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-1.5">
             Anything else (optional)
           </span>
           <textarea
@@ -406,21 +406,21 @@ function DisputeSheet({
             onChange={(e) => setDetail(e.target.value)}
             rows={3}
             placeholder="What happened?"
-            className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#E74C3C] outline-none resize-none"
+            className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--bad)] outline-none resize-none"
           />
         </div>
 
         <div className="flex gap-2">
           <button
             onClick={onClose}
-            className="flex-1 bg-[#26262E] hover:bg-[#33333C] text-[#A0A0A8] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+            className="flex-1 bg-[var(--raise)] hover:bg-[var(--sunken)] text-[color:var(--body)] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
           >
             Cancel
           </button>
           <button
             disabled={busy || !reason}
             onClick={submit}
-            className="flex-[2] bg-[#E74C3C] hover:bg-[#C0392B] disabled:opacity-40 text-white font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+            className="flex-[2] bg-[var(--bad)] hover:bg-[#C0392B] disabled:opacity-40 text-white font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
           >
             {busy ? "Opening..." : "Open dispute"}
           </button>

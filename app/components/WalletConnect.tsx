@@ -76,7 +76,7 @@ export default function WalletConnect() {
                   {!connected ? (
                     <button
                       onClick={openConnectModal}
-                      className="text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.1em] sm:tracking-[0.2em] border border-[#26262E] text-[#A0A0A8] px-3 sm:px-5 py-2 rounded uppercase whitespace-nowrap hover:border-[#C9A84C]/40 hover:text-white transition-colors"
+                      className="text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.1em] sm:tracking-[0.2em] border border-[var(--hairline)] text-[color:var(--body)] px-3 sm:px-5 py-2 rounded uppercase whitespace-nowrap hover:border-[var(--gold)]/40 hover:text-[color:var(--ink)] transition-colors"
                     >
                       Connect wallet
                     </button>
@@ -84,7 +84,7 @@ export default function WalletConnect() {
                     <div className="flex gap-3">
                       <button
                         onClick={openChainModal}
-                        className="hidden sm:flex items-center text-[10px] font-mono border border-[#26262E] px-3 py-2 rounded text-[#A0A0A8] hover:bg-[#26262E] transition-all"
+                        className="hidden sm:flex items-center text-[10px] font-mono border border-[var(--hairline)] px-3 py-2 rounded text-[color:var(--body)] hover:bg-[var(--raise)] transition-all"
                       >
                         {chain.hasIcon && (
                           <div style={{ background: chain.iconBackground, width: 14, height: 14, borderRadius: 999, overflow: "hidden", display: "inline-block", marginRight: 6 }}>
@@ -95,7 +95,7 @@ export default function WalletConnect() {
                       </button>
                       <button
                         onClick={openAccountModal}
-                        className="text-[10px] font-mono font-bold bg-[#26262E] text-white px-4 py-2 rounded border border-[#C9A84C]/30 hover:border-[#C9A84C] transition-all"
+                        className="text-[10px] font-mono font-bold bg-[var(--raise)] text-[color:var(--ink)] px-4 py-2 rounded border border-[var(--gold)]/30 hover:border-[var(--gold)] transition-all"
                       >
                         {account.displayName}
                         {account.displayBalance ? ` (${account.displayBalance})` : ""}

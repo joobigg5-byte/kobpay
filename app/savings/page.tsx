@@ -127,16 +127,16 @@ export default function SavingsPage() {
   const totalInterest = plans.reduce((s, p) => s + num(p.interest_waiting), 0);
 
   return (
-    <div className="min-h-[100dvh] bg-[#07070A] text-white font-sans selection:bg-[#8A6D2F]/30 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[var(--page)] text-[color:var(--ink)] font-sans selection:bg-[var(--gold-ink)]/30 relative overflow-hidden">
       <Toaster position="top-center" reverseOrder={false} />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-gradient-to-br from-[#2ECC71]/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-gradient-to-br from-[var(--good)]/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 max-w-3xl mx-auto px-5 py-8 sm:px-8">
         {/* header */}
         <div className="flex justify-between items-start mb-8">
           <Link
             href="/wallet"
-            className="text-[#A0A0A8] hover:text-[#C9A84C] transition-colors p-2 bg-[#26262E] rounded-lg border border-[#33333C]"
+            className="text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors p-2 bg-[var(--raise)] rounded-lg border border-[var(--line)]"
           >
             <ArrowLeft size={20} />
           </Link>
@@ -144,19 +144,19 @@ export default function SavingsPage() {
         </div>
 
         <h1 className="font-display text-4xl font-light tracking-tight mb-1">Savings</h1>
-        <p className="text-[13px] text-[#A0A0A8] mb-8">
+        <p className="text-[13px] text-[color:var(--body)] mb-8">
           Put money aside and earn on it. Your balance stays yours.
         </p>
 
         {checkingSession ? (
-          <p className="text-[13px] text-[#72727A] py-10 text-center">
+          <p className="text-[13px] text-[color:var(--muted)] py-10 text-center">
             Loading...
           </p>
         ) : !userId ? (
-          <div className="bg-[#16161C] border border-[#26262E] p-7 rounded-2xl text-center">
-            <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+          <div className="bg-[var(--card)] border border-[var(--hairline)] p-7 rounded-2xl text-center">
+            <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
               Please{" "}
-              <Link href="/auth" className="text-[#C9A84C] underline">
+              <Link href="/auth" className="text-[color:var(--gold-ink)] underline">
                 sign in
               </Link>{" "}
               to save.
@@ -173,7 +173,7 @@ export default function SavingsPage() {
 
             <button
               onClick={() => setShowOpen((s) => !s)}
-              className="w-full mb-6 flex items-center justify-center gap-2 bg-[#2ECC71] hover:bg-[#27AE60] text-[#07070A] font-black uppercase tracking-widest text-xs py-4 rounded-xl transition-colors"
+              className="w-full mb-6 flex items-center justify-center gap-2 bg-[var(--good)] hover:bg-[var(--good)] text-[color:var(--ink)] font-black uppercase tracking-widest text-xs py-4 rounded-xl transition-colors"
             >
               <Plus size={16} /> {showOpen ? "Close" : "Start a new plan"}
             </button>
@@ -191,13 +191,13 @@ export default function SavingsPage() {
             )}
 
             {loadingPlans ? (
-              <p className="text-[13px] text-[#72727A] py-10 text-center">
+              <p className="text-[13px] text-[color:var(--muted)] py-10 text-center">
                 Loading your plans...
               </p>
             ) : plans.length === 0 ? (
-              <div className="bg-[#16161C]/80 border border-[#26262E] rounded-2xl p-8 text-center">
-                <PiggyBank size={28} className="mx-auto text-[#33333C] mb-3" />
-                <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+              <div className="bg-[var(--card)]/80 border border-[var(--hairline)] rounded-2xl p-8 text-center">
+                <PiggyBank size={28} className="mx-auto text-[color:var(--muted)] mb-3" />
+                <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
                   No plans yet.
                   <br />
                   Lock earns {((products.find((p) => p.id === "lock")?.apy_bps ?? 1300) / 100).toFixed(0)}% a year.
@@ -231,7 +231,7 @@ export default function SavingsPage() {
               </div>
             )}
 
-            <p className="text-[12px] text-[#72727A] text-center mt-10 leading-relaxed">
+            <p className="text-[12px] text-[color:var(--muted)] text-center mt-10 leading-relaxed">
               1 KPC = $1.00 · interest accrues daily
               <br />
               {formatKpcAsUsd(totalSaved)} saved
@@ -257,16 +257,16 @@ function Stat({
   decimals?: number;
 }) {
   return (
-    <div className="bg-[#07070A] border border-[#26262E] p-4 rounded-xl">
-      <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-1">
+    <div className="bg-[var(--page)] border border-[var(--hairline)] p-4 rounded-xl">
+      <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-1">
         {label}
       </span>
       {value === null ? (
-        <span className="text-xs font-mono text-[#A0A0A8]">...</span>
+        <span className="text-xs font-mono text-[color:var(--body)]">...</span>
       ) : (
         <span className="text-base font-black leading-none" style={{ color: accent }}>
           {value.toLocaleString(undefined, { maximumFractionDigits: decimals })}
-          <span className="text-[9px] text-[#A0A0A8] ml-1">KPC</span>
+          <span className="text-[9px] text-[color:var(--body)] ml-1">KPC</span>
         </span>
       )}
     </div>
@@ -311,7 +311,7 @@ function OpenPlan({
   };
 
   return (
-    <div className="bg-[#16161C]/80 backdrop-blur-xl border border-[#26262E] rounded-2xl p-5 mb-6 space-y-4">
+    <div className="bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--hairline)] rounded-2xl p-5 mb-6 space-y-4">
       <div className="grid grid-cols-3 gap-2">
         {products.map((p) => (
           <button
@@ -319,14 +319,14 @@ function OpenPlan({
             onClick={() => setProductId(p.id)}
             className={`p-3 rounded-xl border text-left transition-colors ${
               productId === p.id
-                ? "border-[#2ECC71] bg-[#2ECC71]/10"
-                : "border-[#26262E] bg-[#07070A] hover:border-[#33333C]"
+                ? "border-[var(--good)] bg-[var(--good)]/10"
+                : "border-[var(--hairline)] bg-[var(--page)] hover:border-[var(--line)]"
             }`}
           >
-            <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[#A0A0A8] mb-1">
+            <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[color:var(--body)] mb-1">
               {ICON[p.id]} {p.name}
             </span>
-            <span className="block text-sm font-black text-white">
+            <span className="block text-sm font-black text-[color:var(--ink)]">
               {(p.apy_bps / 100).toFixed(0)}%
             </span>
           </button>
@@ -334,7 +334,7 @@ function OpenPlan({
       </div>
 
       {product?.blurb && (
-        <p className="text-[10px] font-mono text-[#A0A0A8] leading-relaxed">{product.blurb}</p>
+        <p className="text-[10px] font-mono text-[color:var(--body)] leading-relaxed">{product.blurb}</p>
       )}
 
       <Field label="What is it for">
@@ -343,7 +343,7 @@ function OpenPlan({
           onChange={(e) => setName(e.target.value)}
           placeholder="School fees"
           maxLength={60}
-          className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#2ECC71] outline-none"
+          className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--good)] outline-none"
         />
       </Field>
 
@@ -354,7 +354,7 @@ function OpenPlan({
             onChange={(e) => setAmount(e.target.value)}
             inputMode="decimal"
             placeholder="0"
-            className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#2ECC71] outline-none"
+            className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--good)] outline-none"
           />
         </Field>
 
@@ -364,7 +364,7 @@ function OpenPlan({
               value={lockDays}
               onChange={(e) => setLockDays(e.target.value)}
               inputMode="numeric"
-              className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white focus:border-[#2ECC71] outline-none"
+              className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] focus:border-[var(--good)] outline-none"
             />
           </Field>
         ) : productId === "target" ? (
@@ -374,12 +374,12 @@ function OpenPlan({
               onChange={(e) => setTarget(e.target.value)}
               inputMode="decimal"
               placeholder="500"
-              className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#2ECC71] outline-none"
+              className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--good)] outline-none"
             />
           </Field>
         ) : (
           <Field label="Withdrawals a month">
-            <div className="px-3 py-2.5 text-sm font-mono text-[#A0A0A8]">
+            <div className="px-3 py-2.5 text-sm font-mono text-[color:var(--body)]">
               {product?.withdrawals_per_month ?? "Unlimited"}
             </div>
           </Field>
@@ -393,7 +393,7 @@ function OpenPlan({
             onChange={(e) => setAutosave(e.target.value)}
             inputMode="decimal"
             placeholder="0"
-            className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#2ECC71] outline-none"
+            className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--good)] outline-none"
           />
         </Field>
         <Field label="How often">
@@ -401,7 +401,7 @@ function OpenPlan({
             value={cadence}
             onChange={(e) => setCadence(e.target.value)}
             disabled={!autosave}
-            className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white focus:border-[#2ECC71] outline-none disabled:opacity-40"
+            className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] focus:border-[var(--good)] outline-none disabled:opacity-40"
           >
             <option value="daily">Every day</option>
             <option value="weekly">Every week</option>
@@ -411,9 +411,9 @@ function OpenPlan({
       </div>
 
       {product?.locked && (
-        <div className="flex gap-2 bg-[#C9A84C]/10 border border-[#C9A84C]/30 rounded-lg p-3">
-          <AlertTriangle size={14} className="text-[#C9A84C] shrink-0 mt-0.5" />
-          <p className="text-[10px] font-mono text-[#C9A84C] leading-relaxed">
+        <div className="flex gap-2 bg-[var(--gold)]/10 border border-[var(--gold)]/30 rounded-lg p-3">
+          <AlertTriangle size={14} className="text-[color:var(--gold-ink)] shrink-0 mt-0.5" />
+          <p className="text-[10px] font-mono text-[color:var(--gold-ink)] leading-relaxed">
             End it early and you keep every KPC you put in — you just earn {(100 - product.break_fee_bps / 100).toFixed(0)}% of the interest
             you have earned. Your deposit always comes back in full.
           </p>
@@ -423,7 +423,7 @@ function OpenPlan({
       <button
         onClick={submit}
         disabled={busy}
-        className="w-full bg-[#2ECC71] hover:bg-[#27AE60] disabled:opacity-40 text-[#07070A] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+        className="w-full bg-[var(--good)] hover:bg-[var(--good)] disabled:opacity-40 text-[color:var(--ink)] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
       >
         {busy ? "Opening..." : "Open plan"}
       </button>
@@ -434,7 +434,7 @@ function OpenPlan({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-1.5">
+      <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-1.5">
         {label}
       </span>
       {children}
@@ -480,67 +480,67 @@ function PlanCard({
 
   return (
     <div
-      className={`bg-[#16161C]/80 backdrop-blur-xl border rounded-2xl p-5 ${
-        closed ? "border-[#26262E] opacity-60" : "border-[#26262E]"
+      className={`bg-[var(--card)]/80 backdrop-blur-xl border rounded-2xl p-5 ${
+        closed ? "border-[var(--hairline)] opacity-60" : "border-[var(--hairline)]"
       }`}
     >
       <div className="flex justify-between items-start gap-3 mb-3">
         <div className="min-w-0">
-          <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[#A0A0A8] mb-1">
+          <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.15em] text-[color:var(--body)] mb-1">
             {ICON[plan.product_id]} {plan.product_name} · {plan.rate_percent}%
             {plan.locked_now && plan.locked_until && (
-              <span className="text-[#C9A84C] normal-case tracking-normal">
+              <span className="text-[color:var(--gold-ink)] normal-case tracking-normal">
                 · locked to {new Date(plan.locked_until).toLocaleDateString()}
               </span>
             )}
-            {plan.status === "paused" && <span className="text-[#C9A84C]">· paused</span>}
-            {plan.status === "matured" && <span className="text-[#2ECC71]">· matured</span>}
+            {plan.status === "paused" && <span className="text-[color:var(--gold-ink)]">· paused</span>}
+            {plan.status === "matured" && <span className="text-[color:var(--good)]">· matured</span>}
             {closed && <span>· {plan.status}</span>}
           </span>
-          <h3 className="text-base font-bold text-white truncate">{plan.name}</h3>
+          <h3 className="text-base font-bold text-[color:var(--ink)] truncate">{plan.name}</h3>
         </div>
         <div className="text-right shrink-0">
-          <span className="block text-lg font-black text-white leading-none">
+          <span className="block text-lg font-black text-[color:var(--ink)] leading-none">
             {principal.toLocaleString(undefined, { maximumFractionDigits: 2 })}
           </span>
-          <span className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em]">KPC</span>
+          <span className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em]">KPC</span>
         </div>
       </div>
 
       {plan.target_amount && plan.percent_of_target !== null && (
         <div className="mb-3">
-          <div className="h-1.5 bg-[#07070A] rounded-full overflow-hidden border border-[#26262E]">
+          <div className="h-1.5 bg-[var(--page)] rounded-full overflow-hidden border border-[var(--hairline)]">
             <div
-              className="h-full bg-[#2ECC71] transition-all"
+              className="h-full bg-[var(--good)] transition-all"
               style={{ width: `${Math.min(num(plan.percent_of_target), 100)}%` }}
             />
           </div>
-          <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mt-1.5">
+          <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mt-1.5">
             {num(plan.percent_of_target)}% of {num(plan.target_amount).toLocaleString()} KPC
           </span>
         </div>
       )}
 
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-[9px] font-mono uppercase tracking-[0.15em] mb-4">
-        <span className="text-[#C9A84C]">
+        <span className="text-[color:var(--gold-ink)]">
           <TrendingUp size={10} className="inline mb-0.5 mr-1" />
           {waiting.toLocaleString(undefined, { maximumFractionDigits: 4 })} interest waiting
         </span>
         {plan.autosave_amount && plan.autosave_next && (
-          <span className="text-[#A0A0A8]">
+          <span className="text-[color:var(--body)]">
             <Clock size={10} className="inline mb-0.5 mr-1" />
             {num(plan.autosave_amount)} {plan.autosave_cadence} · next{" "}
             {new Date(plan.autosave_next).toLocaleDateString()}
           </span>
         )}
         {plan.withdrawals_per_month !== null && !plan.locked_now && (
-          <span className="text-[#A0A0A8]">
+          <span className="text-[color:var(--body)]">
             {plan.withdrawals_per_month - plan.withdrawals_this_month} of{" "}
             {plan.withdrawals_per_month} withdrawals left
           </span>
         )}
         {num(plan.interest_owed) > 0 && (
-          <span className="text-[#E74C3C]">
+          <span className="text-[color:var(--bad)]">
             {num(plan.interest_owed).toFixed(4)} interest owed to you — being paid
           </span>
         )}
@@ -551,7 +551,7 @@ function PlanCard({
           <div className="flex gap-2">
             <button
               onClick={() => setOpen(open === "fund" ? "none" : "fund")}
-              className="flex-1 flex items-center justify-center gap-1.5 bg-[#26262E] hover:bg-[#33333C] border border-[#33333C] text-white font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
+              className="flex-1 flex items-center justify-center gap-1.5 bg-[var(--raise)] hover:bg-[var(--sunken)] border border-[var(--line)] text-[color:var(--ink)] font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
             >
               <Plus size={12} /> Add
             </button>
@@ -559,14 +559,14 @@ function PlanCard({
             {plan.locked_now ? (
               <button
                 onClick={() => setConfirmBreak(true)}
-                className="flex-1 flex items-center justify-center gap-1.5 bg-[#26262E] hover:bg-[#E74C3C]/20 border border-[#33333C] hover:border-[#E74C3C]/40 text-[#A0A0A8] hover:text-[#E74C3C] font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-[var(--raise)] hover:bg-[var(--bad)]/20 border border-[var(--line)] hover:border-[var(--bad)]/40 text-[color:var(--body)] hover:text-[color:var(--bad)] font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
               >
                 <Lock size={12} /> End early
               </button>
             ) : (
               <button
                 onClick={() => setOpen(open === "out" ? "none" : "out")}
-                className="flex-1 flex items-center justify-center gap-1.5 bg-[#26262E] hover:bg-[#33333C] border border-[#33333C] text-white font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-[var(--raise)] hover:bg-[var(--sunken)] border border-[var(--line)] text-[color:var(--ink)] font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
               >
                 <Minus size={12} /> Take out
               </button>
@@ -577,7 +577,7 @@ function PlanCard({
                 onClick={plan.status === "paused" ? onResume : onPause}
                 disabled={busy === plan.id + ":pause"}
                 title={plan.status === "paused" ? "Resume automatic deposits" : "Pause automatic deposits"}
-                className="px-3 bg-[#26262E] hover:bg-[#33333C] border border-[#33333C] text-[#A0A0A8] rounded-lg transition-colors disabled:opacity-40"
+                className="px-3 bg-[var(--raise)] hover:bg-[var(--sunken)] border border-[var(--line)] text-[color:var(--body)] rounded-lg transition-colors disabled:opacity-40"
               >
                 {plan.status === "paused" ? <Play size={12} /> : <Pause size={12} />}
               </button>
@@ -592,12 +592,12 @@ function PlanCard({
                 inputMode="decimal"
                 autoFocus
                 placeholder={open === "fund" ? `Up to ${wallet.toLocaleString()}` : `Up to ${principal.toLocaleString()}`}
-                className="flex-1 bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#2ECC71] outline-none"
+                className="flex-1 bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--good)] outline-none"
               />
               <button
                 onClick={() => act(open === "fund" ? "fund" : "out")}
                 disabled={busy === plan.id + ":fund" || busy === plan.id + ":out"}
-                className="px-5 bg-[#2ECC71] hover:bg-[#27AE60] disabled:opacity-40 text-[#07070A] font-black uppercase tracking-widest text-[10px] rounded-lg transition-colors"
+                className="px-5 bg-[var(--good)] hover:bg-[var(--good)] disabled:opacity-40 text-[color:var(--ink)] font-black uppercase tracking-widest text-[10px] rounded-lg transition-colors"
               >
                 Go
               </button>
@@ -607,7 +607,7 @@ function PlanCard({
           {open === "out" && plan.status !== "paused" && (
             <button
               onClick={() => onWithdraw(null)}
-              className="w-full mt-2 text-[9px] font-mono text-[#A0A0A8] hover:text-white uppercase tracking-[0.2em] py-2 transition-colors"
+              className="w-full mt-2 text-[9px] font-mono text-[color:var(--body)] hover:text-[color:var(--ink)] uppercase tracking-[0.2em] py-2 transition-colors"
             >
               Take everything and close this plan
             </button>
@@ -618,8 +618,8 @@ function PlanCard({
       {/* Breaking a lock. The cost is stated in money before anything happens —
           this is the moment the product either earns trust or loses it. */}
       {confirmBreak && (
-        <div className="mt-4 bg-[#07070A] border border-[#E74C3C]/40 rounded-xl p-4">
-          <p className="text-[11px] font-mono text-white uppercase tracking-widest mb-3">
+        <div className="mt-4 bg-[var(--page)] border border-[var(--bad)]/40 rounded-xl p-4">
+          <p className="text-[11px] font-mono text-[color:var(--ink)] uppercase tracking-widest mb-3">
             End this plan early?
           </p>
           <div className="space-y-1.5 text-[10px] font-mono mb-4">
@@ -634,7 +634,7 @@ function PlanCard({
               value={`${breakCost.toLocaleString(undefined, { maximumFractionDigits: 4 })} KPC`}
               tone="#E74C3C"
             />
-            <div className="pt-2 border-t border-[#26262E]">
+            <div className="pt-2 border-t border-[var(--hairline)]">
               <Row
                 label="You receive"
                 value={`${(principal + Math.max(waiting - breakCost, 0)).toLocaleString(undefined, {
@@ -647,7 +647,7 @@ function PlanCard({
           <div className="flex gap-2">
             <button
               onClick={() => setConfirmBreak(false)}
-              className="flex-1 bg-[#26262E] hover:bg-[#33333C] border border-[#33333C] text-white font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
+              className="flex-1 bg-[var(--raise)] hover:bg-[var(--sunken)] border border-[var(--line)] text-[color:var(--ink)] font-mono uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
             >
               Keep saving
             </button>
@@ -657,7 +657,7 @@ function PlanCard({
                 onWithdraw(null);
               }}
               disabled={busy === plan.id + ":out"}
-              className="flex-1 bg-[#E74C3C] hover:bg-[#C0392B] disabled:opacity-40 text-white font-black uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
+              className="flex-1 bg-[var(--bad)] hover:bg-[#C0392B] disabled:opacity-40 text-white font-black uppercase tracking-widest text-[10px] py-2.5 rounded-lg transition-colors"
             >
               End it
             </button>
@@ -671,7 +671,7 @@ function PlanCard({
 function Row({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div className="flex justify-between gap-3">
-      <span className="text-[#A0A0A8] uppercase tracking-[0.15em]">{label}</span>
+      <span className="text-[color:var(--body)] uppercase tracking-[0.15em]">{label}</span>
       <span className="font-bold shrink-0" style={{ color: tone }}>
         {value}
       </span>

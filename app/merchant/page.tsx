@@ -97,15 +97,15 @@ export default function MerchantPage() {
   const feesPaid = sales.reduce((s, x) => s + num(x.fee), 0);
 
   return (
-    <div className="min-h-[100dvh] bg-[#07070A] text-white font-sans selection:bg-[#8A6D2F]/30 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[var(--page)] text-[color:var(--ink)] font-sans selection:bg-[var(--gold-ink)]/30 relative overflow-hidden">
       <Toaster position="top-center" reverseOrder={false} />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-gradient-to-br from-[#C9A84C]/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-gradient-to-br from-[var(--gold)]/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 max-w-3xl mx-auto px-5 py-8 sm:px-8">
         <div className="flex justify-between items-start mb-8">
           <Link
             href="/wallet"
-            className="text-[#A0A0A8] hover:text-[#C9A84C] transition-colors p-2 bg-[#26262E] rounded-lg border border-[#33333C]"
+            className="text-[color:var(--body)] hover:text-[color:var(--gold-ink)] transition-colors p-2 bg-[var(--raise)] rounded-lg border border-[var(--line)]"
           >
             <ArrowLeft size={20} />
           </Link>
@@ -115,7 +115,7 @@ export default function MerchantPage() {
         <h1 className="font-display text-4xl font-light tracking-tight mb-1">
           {merchant?.business_name ?? "Take payments"}
         </h1>
-        <p className="text-[13px] text-[#A0A0A8] mb-5">
+        <p className="text-[13px] text-[color:var(--body)] mb-5">
           {merchant ? `kobpay.app/m/${merchant.slug}` : "A link is all you need — no terminal, no contract"}
         </p>
 
@@ -125,41 +125,41 @@ export default function MerchantPage() {
         {merchant && (
           <Link
             href="/till"
-            className="flex items-center gap-3 bg-[#16161C] border border-[#26262E] hover:border-[#C9A84C]/50 rounded-2xl p-4 mb-8 transition-colors group"
+            className="flex items-center gap-3 bg-[var(--card)] border border-[var(--hairline)] hover:border-[var(--gold)]/50 rounded-2xl p-4 mb-8 transition-colors group"
           >
-            <span className="w-10 h-10 rounded-xl bg-[#C9A84C]/10 border border-[#C9A84C]/30 flex items-center justify-center shrink-0">
-              <ScanLine size={18} className="text-[#C9A84C]" />
+            <span className="w-10 h-10 rounded-xl bg-[var(--gold)]/10 border border-[var(--gold)]/30 flex items-center justify-center shrink-0">
+              <ScanLine size={18} className="text-[color:var(--gold-ink)]" />
             </span>
             <span className="flex-1 min-w-0">
-              <span className="block text-[14px] text-white mb-0.5">
+              <span className="block text-[14px] text-[color:var(--ink)] mb-0.5">
                 Charge a customer
               </span>
-              <span className="block text-[11px] text-[#72727A] leading-snug">
+              <span className="block text-[11px] text-[color:var(--muted)] leading-snug">
                 Type an amount, show the code, get paid. No terminal to buy.
               </span>
             </span>
-            <span className="text-[#4A4A54] group-hover:text-[#C9A84C] transition-colors shrink-0">
+            <span className="text-[color:var(--muted)] group-hover:text-[color:var(--gold-ink)] transition-colors shrink-0">
               →
             </span>
           </Link>
         )}
 
         {checking ? (
-          <p className="text-[13px] text-[#72727A] py-10 text-center">
+          <p className="text-[13px] text-[color:var(--muted)] py-10 text-center">
             Loading...
           </p>
         ) : !userId ? (
-          <div className="bg-[#16161C] border border-[#26262E] p-7 rounded-2xl text-center">
-            <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+          <div className="bg-[var(--card)] border border-[var(--hairline)] p-7 rounded-2xl text-center">
+            <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
               Please{" "}
-              <Link href="/auth" className="text-[#C9A84C] underline">
+              <Link href="/auth" className="text-[color:var(--gold-ink)] underline">
                 sign in
               </Link>{" "}
               to take payments.
             </p>
           </div>
         ) : loading ? (
-          <p className="text-[13px] text-[#72727A] py-10 text-center">
+          <p className="text-[13px] text-[color:var(--muted)] py-10 text-center">
             Loading...
           </p>
         ) : !merchant ? (
@@ -179,7 +179,7 @@ export default function MerchantPage() {
 
             <button
               onClick={() => setShowNew((v) => !v)}
-              className="w-full mb-6 flex items-center justify-center gap-2 bg-[#C9A84C] hover:bg-[#B8963F] text-[#07070A] font-black uppercase tracking-widest text-xs py-4 rounded-xl transition-colors"
+              className="w-full mb-6 flex items-center justify-center gap-2 bg-[var(--gold)] hover:bg-[var(--gold-ink)] text-[color:var(--ink)] font-black uppercase tracking-widest text-xs py-4 rounded-xl transition-colors"
             >
               <Plus size={14} /> New payment link
             </button>
@@ -207,12 +207,12 @@ export default function MerchantPage() {
             )}
 
             {links.length === 0 ? (
-              <div className="bg-[#16161C]/80 border border-[#26262E] rounded-2xl p-8 text-center mb-6">
-                <Link2 size={28} className="text-[#33333C] mx-auto mb-3" />
-                <p className="text-xs font-mono text-[#A0A0A8] uppercase tracking-widest mb-2">
+              <div className="bg-[var(--card)]/80 border border-[var(--hairline)] rounded-2xl p-8 text-center mb-6">
+                <Link2 size={28} className="text-[color:var(--muted)] mx-auto mb-3" />
+                <p className="text-xs font-mono text-[color:var(--body)] uppercase tracking-widest mb-2">
                   No links yet
                 </p>
-                <p className="text-[10px] font-mono text-[#72727A] leading-relaxed">
+                <p className="text-[10px] font-mono text-[color:var(--muted)] leading-relaxed">
                   Make one, paste it wherever you sell. Anyone who opens it can
                   pay you.
                 </p>
@@ -239,10 +239,10 @@ export default function MerchantPage() {
 
             {sales.length > 0 && (
               <>
-                <p className="text-[9px] font-mono text-[#72727A] uppercase tracking-[0.2em] mb-2 px-1">
+                <p className="text-[9px] font-mono text-[color:var(--muted)] uppercase tracking-[0.2em] mb-2 px-1">
                   Recent sales
                 </p>
-                <div className="bg-[#16161C]/80 backdrop-blur-xl border border-[#26262E] rounded-2xl overflow-hidden">
+                <div className="bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--hairline)] rounded-2xl overflow-hidden">
                   {sales.map((s, i) => (
                     <SaleRow
                       key={s.id}
@@ -255,7 +255,7 @@ export default function MerchantPage() {
               </>
             )}
 
-            <p className="text-[12px] text-[#72727A] text-center mt-10 leading-relaxed">
+            <p className="text-[12px] text-[color:var(--muted)] text-center mt-10 leading-relaxed">
               1 KPC = $1.00 · paid straight to your wallet, no settlement wait
               <br />
               {formatKpcAsUsd(takenTotal)} taken
@@ -290,13 +290,13 @@ function Stat({
   muted?: boolean;
 }) {
   return (
-    <div className="bg-[#07070A] border border-[#26262E] p-4 rounded-xl">
-      <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-1">
+    <div className="bg-[var(--page)] border border-[var(--hairline)] p-4 rounded-xl">
+      <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-1">
         {label}
       </span>
-      <span className={`text-lg font-black ${muted ? "text-[#A0A0A8]" : "text-[#C9A84C]"}`}>
+      <span className={`text-lg font-black ${muted ? "text-[color:var(--body)]" : "text-[color:var(--gold-ink)]"}`}>
         {value.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-        {!plain && <span className="text-[9px] text-[#A0A0A8] ml-1">KPC</span>}
+        {!plain && <span className="text-[9px] text-[color:var(--body)] ml-1">KPC</span>}
       </span>
     </div>
   );
@@ -316,28 +316,28 @@ function SetUp({
     .replace(/^-+|-+$/g, "");
 
   return (
-    <div className="bg-[#16161C]/80 backdrop-blur-xl border border-[#26262E] rounded-2xl p-5 space-y-4">
+    <div className="bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--hairline)] rounded-2xl p-5 space-y-4">
       <div>
-        <span className="block text-[12px] text-[#A0A0A8] mb-1.5">
+        <span className="block text-[12px] text-[color:var(--body)] mb-1.5">
           What is the business called?
         </span>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Ama Fabrics"
-          className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#C9A84C] outline-none"
+          className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--gold)] outline-none"
         />
       </div>
 
       {slug.length >= 3 && (
-        <div className="bg-[#C9A84C]/10 border border-[#C9A84C]/30 rounded-lg p-3">
-          <p className="text-[10px] font-mono text-[#C9A84C] uppercase tracking-[0.1em]">
+        <div className="bg-[var(--gold)]/10 border border-[var(--gold)]/30 rounded-lg p-3">
+          <p className="text-[10px] font-mono text-[color:var(--gold-ink)] uppercase tracking-[0.1em]">
             kobpay.app/m/{slug}
           </p>
         </div>
       )}
 
-      <p className="text-[12px] text-[#72727A] leading-relaxed">
+      <p className="text-[12px] text-[color:var(--muted)] leading-relaxed">
         No contract, no terminal, no waiting for a settlement run. Money from a
         link lands in your wallet immediately.
       </p>
@@ -345,7 +345,7 @@ function SetUp({
       <button
         disabled={busy || slug.length < 3}
         onClick={() => onDone(name.trim(), slug)}
-        className="w-full bg-[#C9A84C] hover:bg-[#B8963F] disabled:opacity-40 text-[#07070A] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+        className="w-full bg-[var(--gold)] hover:bg-[var(--gold-ink)] disabled:opacity-40 text-[color:var(--ink)] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
       >
         {busy ? "Opening..." : "Open for business"}
       </button>
@@ -376,16 +376,16 @@ function NewLink({
   const n = Number(amount) || 0;
 
   return (
-    <div className="bg-[#16161C]/80 backdrop-blur-xl border border-[#26262E] rounded-2xl p-5 mb-6 space-y-4">
+    <div className="bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--hairline)] rounded-2xl p-5 mb-6 space-y-4">
       <div>
-        <span className="block text-[12px] text-[#A0A0A8] mb-1.5">
+        <span className="block text-[12px] text-[color:var(--body)] mb-1.5">
           What are they paying for
         </span>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="2 yards wax print"
-          className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#C9A84C] outline-none"
+          className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--gold)] outline-none"
         />
       </div>
 
@@ -394,16 +394,16 @@ function NewLink({
           type="checkbox"
           checked={open}
           onChange={(e) => setOpen(e.target.checked)}
-          className="w-4 h-4 accent-[#C9A84C]"
+          className="w-4 h-4 accent-[var(--gold)]"
         />
-        <span className="text-[13px] text-[#A0A0A8]">
+        <span className="text-[13px] text-[color:var(--body)]">
           Let them choose the amount
         </span>
       </label>
 
       {!open && (
         <div>
-          <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-1.5">
+          <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-1.5">
             Price
           </span>
           <input
@@ -411,7 +411,7 @@ function NewLink({
             onChange={(e) => setAmount(e.target.value)}
             inputMode="decimal"
             placeholder="120"
-            className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#C9A84C] outline-none"
+            className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--gold)] outline-none"
           />
         </div>
       )}
@@ -421,9 +421,9 @@ function NewLink({
           type="checkbox"
           checked={once}
           onChange={(e) => setOnce(e.target.checked)}
-          className="w-4 h-4 accent-[#C9A84C]"
+          className="w-4 h-4 accent-[var(--gold)]"
         />
-        <span className="text-[13px] text-[#A0A0A8]">
+        <span className="text-[13px] text-[color:var(--body)]">
           One payment only, then close it
         </span>
       </label>
@@ -431,7 +431,7 @@ function NewLink({
       <div className="flex gap-2">
         <button
           onClick={onCancel}
-          className="flex-1 bg-[#26262E] hover:bg-[#33333C] text-[#A0A0A8] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+          className="flex-1 bg-[var(--raise)] hover:bg-[var(--sunken)] text-[color:var(--body)] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
         >
           Cancel
         </button>
@@ -440,7 +440,7 @@ function NewLink({
           onClick={() =>
             onCreate(title.trim(), open ? null : n, null, once ? 1 : null, null)
           }
-          className="flex-[2] bg-[#C9A84C] hover:bg-[#B8963F] disabled:opacity-40 text-[#07070A] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+          className="flex-[2] bg-[var(--gold)] hover:bg-[var(--gold-ink)] disabled:opacity-40 text-[color:var(--ink)] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
         >
           {busy ? "Making..." : "Make the link"}
         </button>
@@ -470,14 +470,14 @@ function LinkCard({ l, busy, onToggle }: { l: PayLink; busy: string | null; onTo
 
   return (
     <div
-      className={`bg-[#16161C]/80 backdrop-blur-xl border rounded-2xl p-4 ${
-        dead ? "border-[#26262E] opacity-60" : "border-[#26262E]"
+      className={`bg-[var(--card)]/80 backdrop-blur-xl border rounded-2xl p-4 ${
+        dead ? "border-[var(--hairline)] opacity-60" : "border-[var(--hairline)]"
       }`}
     >
       <div className="flex justify-between items-start mb-3 gap-2">
         <div className="min-w-0">
           <h3 className="font-bold text-sm truncate">{l.title}</h3>
-          <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] mt-1">
+          <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] mt-1">
             {l.open_amount ? "They choose" : `${num(l.amount).toLocaleString()} KPC`} ·{" "}
             {l.payments} paid · {num(l.taken).toLocaleString(undefined, { maximumFractionDigits: 2 })} KPC in
           </p>
@@ -488,8 +488,8 @@ function LinkCard({ l, busy, onToggle }: { l: PayLink; busy: string | null; onTo
           title={l.active ? "Close this link" : "Open it again"}
           className={`shrink-0 p-2 rounded-lg border transition-colors ${
             l.active
-              ? "border-[#2ECC71]/40 text-[#2ECC71] hover:bg-[#2ECC71]/10"
-              : "border-[#33333C] text-[#A0A0A8] hover:bg-[#26262E]"
+              ? "border-[var(--good)]/40 text-[color:var(--good)] hover:bg-[var(--good)]/10"
+              : "border-[var(--line)] text-[color:var(--body)] hover:bg-[var(--raise)]"
           }`}
         >
           <Power size={13} />
@@ -497,24 +497,24 @@ function LinkCard({ l, busy, onToggle }: { l: PayLink; busy: string | null; onTo
       </div>
 
       {l.used_up && (
-        <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] mb-2">
+        <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] mb-2">
           Used up
         </p>
       )}
       {l.expired && (
-        <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] mb-2">
+        <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] mb-2">
           Expired
         </p>
       )}
 
       <button
         onClick={copy}
-        className="w-full flex items-center justify-between bg-[#07070A] border border-[#26262E] hover:border-[#C9A84C]/50 rounded-lg px-3 py-2.5 transition-colors group"
+        className="w-full flex items-center justify-between bg-[var(--page)] border border-[var(--hairline)] hover:border-[var(--gold)]/50 rounded-lg px-3 py-2.5 transition-colors group"
       >
-        <span className="font-mono text-[11px] tracking-[0.1em] text-[#C9A84C] truncate">
+        <span className="font-mono text-[11px] tracking-[0.1em] text-[color:var(--gold-ink)] truncate">
           /m/{l.reference}
         </span>
-        <span className="flex items-center gap-1.5 shrink-0 ml-2 text-[9px] font-mono uppercase tracking-[0.15em] text-[#A0A0A8] group-hover:text-[#C9A84C]">
+        <span className="flex items-center gap-1.5 shrink-0 ml-2 text-[9px] font-mono uppercase tracking-[0.15em] text-[color:var(--body)] group-hover:text-[color:var(--gold-ink)]">
           {copied ? <Check size={12} /> : <Copy size={12} />}
           {copied ? "Copied" : "Copy"}
         </span>
@@ -528,14 +528,14 @@ function SaleRow({ s, first, onRefund }: { s: Sale; first: boolean; onRefund: ()
   const full = refunded >= num(s.amount);
 
   return (
-    <div className={`px-4 py-3 ${first ? "" : "border-t border-[#26262E]"}`}>
+    <div className={`px-4 py-3 ${first ? "" : "border-t border-[var(--hairline)]"}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-bold truncate">
             {s.title ?? "Payment"}
             {s.other_party ? ` · ${s.other_party}` : ""}
           </p>
-          <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em]">
+          <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em]">
             {new Date(s.created_at).toLocaleDateString()} · fee{" "}
             {num(s.fee).toLocaleString(undefined, { maximumFractionDigits: 2 })}
             {refunded > 0 &&
@@ -543,13 +543,13 @@ function SaleRow({ s, first, onRefund }: { s: Sale; first: boolean; onRefund: ()
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className={`text-sm font-black ${full ? "text-[#A0A0A8] line-through" : "text-[#2ECC71]"}`}>
+          <p className={`text-sm font-black ${full ? "text-[color:var(--body)] line-through" : "text-[color:var(--good)]"}`}>
             +{num(s.net).toLocaleString(undefined, { maximumFractionDigits: 2 })}
           </p>
           {!full && (
             <button
               onClick={onRefund}
-              className="text-[9px] font-mono uppercase tracking-[0.15em] text-[#72727A] hover:text-[#E74C3C] transition-colors"
+              className="text-[9px] font-mono uppercase tracking-[0.15em] text-[color:var(--muted)] hover:text-[color:var(--bad)] transition-colors"
             >
               Refund
             </button>
@@ -594,23 +594,23 @@ function RefundSheet({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-5">
-      <div className="w-full sm:max-w-md bg-[#16161C] border border-[#26262E] rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div className="w-full sm:max-w-md bg-[var(--card)] border border-[var(--hairline)] rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
         <div className="flex justify-between items-start">
           <div className="min-w-0">
             <h3 className="font-bold text-sm">Refund</h3>
-            <p className="text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.15em] mt-1 truncate">
+            <p className="text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.15em] mt-1 truncate">
               {s.title ?? "Payment"} · {left.toLocaleString()} KPC left
             </p>
           </div>
-          <button onClick={onClose} className="text-[#A0A0A8] hover:text-white p-1" aria-label="Close">
+          <button onClick={onClose} className="text-[color:var(--body)] hover:text-[color:var(--ink)] p-1" aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
         {/* The fee is not returned, because KobPay already paid to process it.
             Saying so here avoids a second argument later. */}
-        <div className="bg-[#26262E] border border-[#33333C] rounded-lg p-3">
-          <p className="text-[13px] text-[#A0A0A8] leading-relaxed">
+        <div className="bg-[var(--raise)] border border-[var(--line)] rounded-lg p-3">
+          <p className="text-[13px] text-[color:var(--body)] leading-relaxed">
             This comes out of your wallet, not from KobPay. The{" "}
             {num(s.fee).toLocaleString(undefined, { maximumFractionDigits: 2 })} KPC
             fee is not returned.
@@ -618,14 +618,14 @@ function RefundSheet({
         </div>
 
         <div>
-          <span className="block text-[9px] font-mono text-[#A0A0A8] uppercase tracking-[0.2em] mb-1.5">
+          <span className="block text-[9px] font-mono text-[color:var(--body)] uppercase tracking-[0.2em] mb-1.5">
             How much
           </span>
           <input
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             inputMode="decimal"
-            className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white focus:border-[#E74C3C] outline-none"
+            className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] focus:border-[var(--bad)] outline-none"
           />
         </div>
 
@@ -633,20 +633,20 @@ function RefundSheet({
           value={why}
           onChange={(e) => setWhy(e.target.value)}
           placeholder="Why (optional)"
-          className="w-full bg-[#07070A] border border-[#26262E] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#72727A] focus:border-[#E74C3C] outline-none"
+          className="w-full bg-[var(--page)] border border-[var(--hairline)] rounded-lg px-3 py-2.5 text-sm text-[color:var(--ink)] placeholder-[color:var(--faint)] focus:border-[var(--bad)] outline-none"
         />
 
         <div className="flex gap-2">
           <button
             onClick={onClose}
-            className="flex-1 bg-[#26262E] hover:bg-[#33333C] text-[#A0A0A8] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+            className="flex-1 bg-[var(--raise)] hover:bg-[var(--sunken)] text-[color:var(--body)] font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
           >
             Cancel
           </button>
           <button
             disabled={busy || n <= 0 || n > left}
             onClick={submit}
-            className="flex-[2] bg-[#E74C3C] hover:bg-[#C0392B] disabled:opacity-40 text-white font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
+            className="flex-[2] bg-[var(--bad)] hover:bg-[#C0392B] disabled:opacity-40 text-white font-black uppercase tracking-widest text-xs py-3.5 rounded-xl transition-colors"
           >
             {busy ? "Refunding..." : `Refund ${n > 0 ? n.toLocaleString() : ""}`}
           </button>
