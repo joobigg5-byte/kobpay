@@ -303,14 +303,16 @@ function AppsArt({ still }: { still: boolean }) {
  * 27" monitor. Pixel offsets would drift off their mark at every width
  * except the one they were nudged into place at.
  */
-type Motion = "drift" | "float" | "bob" | "sway";
+type Motion = "drift" | "float" | "bob" | "sway" | "park";
 
 type Layer = {
   src: string;
   /** Width, as a percentage of the scene's width. */
   w: number;
   /** Top edge, as a percentage of the scene's height. */
-  top: number;
+  top?: number;
+  /** Measured from the floor instead, for anything standing on it. */
+  bottom?: number;
   /** Left edge, percentage of the width. Ignored by drift, which travels. */
   left?: number;
   motion: Motion;
@@ -334,11 +336,314 @@ type Layer = {
 };
 
 type Illustration = {
-  /** Lives in /public/hero. 16:9, flat colour panel on the left, no text. */
-  base: string;
+  /** Lives in /public/hero. 16:9, flat colour panel on the left, no text.
+   *  Left out for a scene built from the flat colour and cut-outs alone. */
+  base?: string;
   alt: string;
   layers?: Layer[];
 };
+
+// ------------------------------------------------ the product, in the hero
+
+/**
+ * A working KobPay till in the hero. Type an amount, press Pay, watch it
+ * land.
+ *
+ * WHY NOT A VIDEO
+ *
+ * A video of a phone cannot be tapped, weighs fifty to a hundred times
+ * this, and goes soft the moment it is scaled past the size it was
+ * recorded at. This is the screen itself: a few KB of markup, sharp on
+ * any display, and a visitor can put their own number into it. The loop
+ * runs on its own until somebody touches it, and from then on it is
+ * theirs.
+ *
+ * WHY THE SCREEN IS BRIGHT AND THE BODY IS NOT
+ *
+ * The rest of KobPay is dark, and a dark screen here is the truer picture
+ * of it — but a black slab on a bright field is a hole in the page, and
+ * this is the scene that has to look inviting rather than accurate. So
+ * the glass is cream and the body around it is near-black, the way a real
+ * phone is: a bright thing held in a dark frame.
+ *
+ * WHY IT IS ON ITS OWN SCENE
+ *
+ * A page built around a phone needs an empty field behind it. The four
+ * painted scenes are finished compositions with people in them, and a
+ * phone big enough to read covers somebody's face in at least one.
+ */
+type Pay = {
+  /** Percentages of the scene. It stands on the floor and may run off it. */
+  left: number;
+  bottom: number;
+  w: number;
+};
+
+// The blank is a gap in the grid, not a key. A till takes the decimal
+// point from the last two digits, so a decimal key here would be a button
+// that does nothing, which is worse than no button.
+const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "<"];
+
+/** Digits as money: 1840 reads 18.40, the way a till takes an amount. */
+function asMoney(digits: string) {
+  const n = parseInt(digits || "0", 10);
+  return (n / 100).toFixed(2);
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+function PayPhone({ pay, still }: { pay: Pay; still: boolean }) {
+  const [digits, setDigits] = useState(still ? "1840" : "");
+  const [phase, setPhase] = useState<"typing" | "confirming" | "paid">(still ? "paid" : "typing");
+  const [touched, setTouched] = useState(false);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  // Nothing is left running after this leaves the screen, and the scene
+  // changes under it every three hours.
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // It demonstrates itself until somebody takes over.
+  useEffect(() => {
+    if (touched || still) return;
+    let alive = true;
+    (async () => {
+      while (alive) {
+        setDigits("");
+        setPhase("typing");
+        for (const d of ["1", "8", "4", "0"]) {
+          await wait(300);
+          if (!alive) return;
+          setDigits((x) => x + d);
+        }
+        await wait(850);
+        if (!alive) return;
+        setPhase("confirming");
+        await wait(1400);
+        if (!alive) return;
+        setPhase("paid");
+        await wait(2400);
+        if (!alive) return;
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [touched, still]);
+
+  const after = (ms: number, fn: () => void) => {
+    timers.current.push(setTimeout(fn, ms));
+  };
+
+  // Left alone for a while, it goes back to demonstrating itself. A hero
+  // that someone tapped once at breakfast should not still be sitting on
+  // an empty till at lunchtime.
+  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const take = () => {
+    setTouched(true);
+    if (idle.current) clearTimeout(idle.current);
+    idle.current = setTimeout(() => setTouched(false), 20000);
+  };
+  useEffect(() => () => { if (idle.current) clearTimeout(idle.current); }, []);
+
+  const press = (k: string) => {
+    // The first touch starts their sale, rather than editing the one the
+    // demonstration was halfway through typing. So does a key pressed on
+    // a finished sale.
+    const fresh = !touched || phase !== "typing";
+    const base = fresh ? "" : digits;
+    take();
+    if (phase !== "typing") setPhase("typing");
+    if (k === "<") return setDigits(base.slice(0, -1));
+    if (base.length >= 6) return;
+    setDigits(base + k);
+  };
+
+  const send = () => {
+    if (!digits || parseInt(digits, 10) === 0 || phase !== "typing") return;
+    take();
+    setPhase("confirming");
+    after(1400, () => setPhase("paid"));
+    after(3900, () => {
+      setPhase("typing");
+      setDigits("");
+    });
+  };
+
+  const amount = asMoney(digits);
+  const figure = amount.length > 7 ? 15 : amount.length > 5 ? 18 : 21;
+  const label = phase === "paid" ? "Paid" : phase === "confirming" ? "Confirming" : "Amount";
+
+  return (
+    <div
+      className="absolute select-none w-[var(--pay-w-sm)] md:w-[var(--pay-w)]
+                 left-[var(--pay-l-sm)] md:left-[var(--pay-l)]"
+      style={
+        {
+          bottom: `${pay.bottom}%`,
+          containerType: "inline-size",
+          "--pay-w": `${pay.w}%`,
+          "--pay-l": `${pay.left}%`,
+          // Nearly twice the size on a phone, where the same percentage of
+          // a much smaller card would leave keys too small to hit. It grows
+          // about its own centre, so it stays where it was composed.
+          "--pay-w-sm": `${pay.w * 1.9}%`,
+          "--pay-l-sm": `${pay.left - pay.w * 0.45}%`,
+        } as React.CSSProperties
+      }
+    >
+      {/* the body */}
+      <div
+        style={{
+          background: "#121216",
+          borderRadius: "13cqw 13cqw 0 0",
+          padding: "2.4cqw 2.4cqw 0",
+          boxShadow: "0 3cqw 16cqw rgba(0,0,0,0.38)",
+          aspectRatio: "9 / 15.6",
+          overflow: "hidden",
+        }}
+      >
+        {/* the glass */}
+        <div
+          style={{
+            background: "#F5F2EC",
+            borderRadius: "11cqw 11cqw 0 0",
+            padding: "5cqw 5.5cqw 0",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div
+            style={{
+              width: "24%",
+              height: "1.3cqw",
+              borderRadius: "99px",
+              background: "#D8D1C3",
+              margin: "0 auto 4.5cqw",
+              flex: "none",
+            }}
+          />
+
+          <div
+            className="font-mono"
+            style={{
+              fontSize: "6cqw",
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              color: phase === "paid" ? "#1B7F4C" : "#7A7268",
+              flex: "none",
+            }}
+          >
+            {label}
+          </div>
+
+          <div style={{ display: "flex", alignItems: "baseline", gap: "2cqw", marginTop: "1cqw", flex: "none" }}>
+            <span
+              className="font-display"
+              style={{
+                fontSize: `${figure}cqw`,
+                lineHeight: 1.05,
+                color: phase === "paid" ? "#8C5A14" : "#141008",
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {amount}
+            </span>
+            <span style={{ fontSize: "5.4cqw", color: "#9A9288" }}>KPC</span>
+          </div>
+
+          {phase === "typing" && (
+            <>
+              <div className="grid grid-cols-3" style={{ gap: "2.6cqw", marginTop: "auto" }}>
+                {KEYS.map((k, i) =>
+                  k === "" ? (
+                    <div key={i} style={{ height: "12.5cqw" }} />
+                  ) : (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => press(k)}
+                      aria-label={k === "<" ? "Delete" : k}
+                      className="font-mono"
+                      style={{
+                        height: "12.5cqw",
+                        borderRadius: "2.6cqw",
+                        background: "#FFFFFF",
+                        color: "#141008",
+                        fontSize: "6.2cqw",
+                        border: "0.4cqw solid #E6DFD2",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {k === "<" ? "\u232B" : k}
+                    </button>
+                  )
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={send}
+                disabled={!digits || parseInt(digits, 10) === 0}
+                style={{
+                  margin: "4cqw 0 7cqw",
+                  background: digits && parseInt(digits, 10) > 0 ? "#C9A84C" : "#E6DFD2",
+                  color: digits && parseInt(digits, 10) > 0 ? "#07070A" : "#A79F92",
+                  borderRadius: "99px",
+                  textAlign: "center",
+                  fontSize: "6.6cqw",
+                  fontWeight: 700,
+                  padding: "3.6cqw 0",
+                  border: "none",
+                  cursor: digits ? "pointer" : "default",
+                  flex: "none",
+                }}
+              >
+                Pay with KobPay
+              </button>
+            </>
+          )}
+
+          {phase === "confirming" && (
+            <svg viewBox="0 0 100 46" style={{ width: "100%", margin: "auto 0" }}>
+              <path d="M8 38 Q50 2 92 38" fill="none" stroke="#A8812A" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="3 4" />
+              <circle cx="8" cy="38" r="3.5" fill="#A8812A" />
+              <circle cx="92" cy="38" r="3.5" fill="#A8812A" fillOpacity="0.4" />
+              <motion.circle
+                r="4.5"
+                fill="#C9A84C"
+                animate={{ offsetDistance: ["0%", "100%"] }}
+                transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                style={{ offsetPath: "path('M8 38 Q50 2 92 38')", offsetRotate: "0deg" }}
+              />
+            </svg>
+          )}
+
+          {phase === "paid" && (
+            <div style={{ margin: "auto 0", textAlign: "center" }}>
+              <svg viewBox="0 0 64 64" style={{ width: "42%", display: "block", margin: "0 auto" }}>
+                <circle cx="32" cy="32" r="27" fill="none" stroke="#1B7F4C" strokeOpacity="0.4" strokeWidth="3" />
+                <motion.path
+                  d="M19 33 L28 42 L45 23"
+                  fill="none"
+                  stroke="#1B7F4C"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={still ? false : { pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={still ? undefined : { duration: 0.45, ease: "easeOut" }}
+                />
+              </svg>
+              <div style={{ fontSize: "5.6cqw", color: "#7A7268", marginTop: "4cqw" }}>
+                same balance, any app
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 type Scene = {
   id: string;
@@ -360,6 +665,8 @@ type Scene = {
   /** Drawn in code. The fallback if an illustration is missing or fails. */
   Art: React.ComponentType<{ still: boolean }>;
   illustration?: Illustration;
+  /** A scene built around the product rather than a picture of a place. */
+  pay?: Pay;
 };
 
 /** The highlighted words in a headline. Takes its colour from the scene. */
@@ -368,6 +675,7 @@ function Hi({ children }: { children: React.ReactNode }) {
 }
 
 const RESTING: Record<Motion, Record<string, number>> = {
+  park: {},
   drift: { opacity: 1 },
   float: { y: 0 },
   bob: { y: 0, rotate: 0 },
@@ -379,12 +687,15 @@ const MOVING: Record<Motion, { animate: Record<string, number[]>; seconds: numbe
   bob: { animate: { y: [0, -5, 0], rotate: [0, 1.5, 0] }, seconds: 4.5 },
   sway: { animate: { rotate: [-1.6, 1.6, -1.6] }, seconds: 7 },
   drift: { animate: {}, seconds: 18 },
+  // Some things are just standing there. A tram that bobs is a boat.
+  park: { animate: {}, seconds: 1 },
 };
 
 /** Just the picture. The moving pieces are drawn separately, on top of the
  *  panel, because a cut-out painted under it comes out the colour of the
  *  panel — a red scooter behind a red veil is a rumour of a scooter. */
 function BaseArt({ art, onFail }: { art: Illustration; onFail: () => void }) {
+  if (!art.base) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -413,7 +724,7 @@ function MovingParts({ art, still }: { art: Illustration; still: boolean }) {
             <motion.div
               key={i}
               className="absolute inset-x-0 pointer-events-none select-none"
-              style={{ top: `${l.top}%` }}
+              style={l.bottom !== undefined ? { bottom: `${l.bottom}%` } : { top: `${l.top ?? 0}%` }}
               animate={
                 still
                   ? { x: `${from + (to - from) * 0.12}%`, opacity: 1 }
@@ -455,7 +766,7 @@ function MovingParts({ art, still }: { art: Illustration; still: boolean }) {
             aria-hidden
             className="absolute pointer-events-none select-none"
             style={{
-              top: `${l.top}%`,
+              ...(l.bottom !== undefined ? { bottom: `${l.bottom}%` } : { top: `${l.top ?? 0}%` }),
               left: `${l.left ?? 50}%`,
               width: `${l.w}%`,
               opacity: l.opacity ?? 1,
@@ -606,10 +917,18 @@ const SCENES: Scene[] = [
     ink: "light",
     accent: "#E8C97A",
     Art: AppsArt,
-    // The cut-outs for this one are drawn and waiting in /public/hero —
-    // apps-tram, apps-walker, apps-swallows. It stays out of the rotation
-    // until its background exists, because one scene in a different style
-    // is more noticeable than one scene missing.
+    // No painted background, on purpose. A page built around a phone needs
+    // an empty field behind it — so this one is the flat colour, a street
+    // assembled from the three cut-outs, and the product itself.
+    illustration: {
+      alt: "A street with a tram going past, and a KobPay payment going through.",
+      layers: [
+        { src: "/hero/apps-swallows.webp", w: 8, top: 10, motion: "drift", from: 40, to: 108, seconds: 14, gap: 9 },
+        { src: "/hero/apps-tram.webp", w: 30, bottom: 7, left: 64, motion: "park" },
+        { src: "/hero/apps-walker.webp", w: 5, bottom: 7, left: 45, motion: "bob", seconds: 5 },
+      ],
+    },
+    pay: { left: 50, bottom: 0, w: 19 },
   },
 ];
 
@@ -717,7 +1036,16 @@ export function HeroScene({ scene }: { scene: Scene }) {
        *  were placed on. Positioning them against the card instead would
        *  put the sparrow in the sink on anything narrower than a laptop. */}
       <div className="relative w-full aspect-[4/3] md:aspect-[16/9] overflow-hidden">
-        <div className="absolute top-0 h-full -left-1/3 w-[133.333%] md:left-0 md:w-full">
+        <div
+          className={
+            // Only a painted scene gets pulled left on a phone, and only
+            // because a quarter of it is a panel the headline has moved
+            // out from under. A scene with no painting has nothing to crop.
+            art?.base
+              ? "absolute top-0 h-full -left-1/3 w-[133.333%] md:left-0 md:w-full"
+              : "absolute inset-0"
+          }
+        >
           {art ? (
             <BaseArt art={art} onFail={() => setFailed(true)} />
           ) : (
@@ -728,23 +1056,38 @@ export function HeroScene({ scene }: { scene: Scene }) {
             </div>
           )}
 
+          {/* Something for the tram and the walker to stand on, so they are
+              not floating in a field of colour. Only on a scene that has
+              no painted ground of its own. */}
+          {!art?.base && (
+            <div
+              className="absolute inset-x-0 bottom-0 h-[24%] pointer-events-none"
+              style={{ background: "rgba(0,0,0,0.13)" }}
+            />
+          )}
+
           {/* Carries the flat panel a little way into the picture, in the
               picture's own colour, so the headline has ground under it even
               where a plant or an awning creeps left. Invisible over the
               panel itself — same colour, same surface. Not drawn on a
               phone, where the writing is underneath and the panel has been
               cropped away. */}
-          <div
-            className="hidden md:block absolute inset-0 pointer-events-none"
-            style={{
-              background: `linear-gradient(90deg, ${c} 0%, ${c} 23%, ${c}F2 31%, ${c}00 44%)`,
-            }}
-          />
+          {art?.base && (
+            <div
+              className="hidden md:block absolute inset-0 pointer-events-none"
+              style={{
+                background: `linear-gradient(90deg, ${c} 0%, ${c} 23%, ${c}F2 31%, ${c}00 44%)`,
+              }}
+            />
+          )}
 
           {/* Over the panel, not under it. Each one's travel is clamped to
               the open half of the picture, so none of them ever slides
               across the headline. */}
           {art && <MovingParts art={art} still={still} />}
+
+          {/* The product, in front of everything, and working. */}
+          {scene.pay && <PayPhone pay={scene.pay} still={still} />}
         </div>
 
         {/* The writing, over the panel, on anything wide enough to hold it. */}
