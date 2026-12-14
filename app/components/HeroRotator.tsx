@@ -856,6 +856,9 @@ const SCENES: Scene[] = [
         },
         { src: "/hero/universal-pay-1.webp" },
         { src: "/hero/universal-pay-2.webp" },
+        { src: "/hero/universal-pay-3.webp" },
+        { src: "/hero/universal-pay-4.webp" },
+        { src: "/hero/universal-pay-5.webp" },
       ],
       // A bird in the sky works over any of them.
       layers: [
@@ -892,6 +895,7 @@ const SCENES: Scene[] = [
         // The verandah that was cut from the cards for doubling up with the
         // Caribbean one. Here it is five seconds from it, not beside it.
         { src: "/hero/send-globally-4.webp" },
+        { src: "/hero/send-globally-5.webp" },
       ],
       layers: [
         { src: "/hero/abroad-cloud.webp", w: 13, top: 5, motion: "drift", from: 44, to: 106, seconds: 38, gap: 6, opacity: 0.9 },
